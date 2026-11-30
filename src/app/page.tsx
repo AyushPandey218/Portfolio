@@ -10,6 +10,7 @@ import { getLeetCodeData } from '@/lib/leetcode';
 import { site } from '@/lib/site';
 import Footer from '@/components/sections/Footer';
 import SectionDivider from '@/components/ui/SectionDivider';
+import { StatusWidget } from '@/components/ui/DiscordStatus';
 
 export const revalidate = 21600; // refresh GitHub and LeetCode stats every 6 hours
 
@@ -35,6 +36,7 @@ export default async function Home() {
       <Support />
       <SectionDivider />
       <Footer />
+      <StatusWidget />
     </main>
   );
 }

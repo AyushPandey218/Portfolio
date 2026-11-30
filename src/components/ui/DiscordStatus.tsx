@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Activity } from 'lucide-react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { Activity as ActivityIcon, Code2, Gamepad2, Music2 } from 'lucide-react';
 import { site } from '@/lib/site';
 
 /* Minimal shapes of the Lanyard presence payload we use */
@@ -29,6 +29,11 @@ const STATUS = {
 } as const;
 
 const CODE_APPS = /visual studio code|^code$|vs ?code|cursor|zed|intellij|webstorm/i;
+
+/** The app's own icon (VALORANT, VS Code…), resolved server-side by /api/app-icon. */
+function appIconUrl(a: Activity): string | null {
+  return a.application_id ? `/api/app-icon/${a.application_id}` : null;
+}
 
 function assetUrl(a: Activity): string | null {
   const img = a.assets?.large_image;
@@ -87,7 +92,16 @@ function useLanyard(id: string) {
   return presence;
 }
 
-export default function DiscordStatus({ className = '', compact = false }: { className?: string; compact?: boolean }) {
+type View = {
+  status: (typeof STATUS)[keyof typeof STATUS];
+  offline: boolean;
+  line: React.ReactNode | null;
+  icon: string | null;
+  Fallback: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+};
+
+/** Turns the raw presence into the one thing worth showing (plus its app icon). */
+function usePresenceView(): View | null {
   const presence = useLanyard(site.discordId);
   const [, tick] = useState(0);
 
@@ -97,66 +111,94 @@ export default function DiscordStatus({ className = '', compact = false }: { cla
     return () => clearInterval(t);
   }, []);
 
-  if (!presence) {
-    return (
-      <div className={`inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs text-white/40 ${className}`}>
-        <span className="w-2 h-2 rounded-full bg-white/20 animate-pulse" />
-        Checking status…
-      </div>
-    );
-  }
+  if (!presence) return null;
 
   const status = STATUS[presence.discord_status] ?? STATUS.offline;
   const game = presence.activities.find((a) => a.type === 0 && !CODE_APPS.test(a.name));
   const coding = presence.activities.find((a) => a.type === 0 && CODE_APPS.test(a.name));
   const spotify = presence.listening_to_spotify ? presence.spotify : null;
 
-  // Pick the single most interesting thing to show. Coding activity never shows file or project names.
-  let line: React.ReactNode = null;
-  let icon: string | null = null;
-  if (game) {
-    line = (
-      <>
-        Playing <span className="text-white font-medium">{game.name}</span>
-        {elapsed(game.timestamps?.start) && <span className="text-white/40"> · {elapsed(game.timestamps?.start)}</span>}
-      </>
-    );
-    icon = assetUrl(game);
-  } else if (coding) {
-    line = (
-      <>
-        Coding in <span className="text-white font-medium">VS Code</span>
-        {elapsed(coding.timestamps?.start) && <span className="text-white/40"> · {elapsed(coding.timestamps?.start)}</span>}
-      </>
-    );
-  } else if (spotify) {
-    line = (
-      <>
-        Listening to <span className="text-white font-medium">{spotify.song}</span>
-        <span className="text-white/40"> · {spotify.artist.split(';')[0]}</span>
-      </>
-    );
-    icon = spotify.album_art_url ?? null;
-  }
+  const since = (a: Activity) =>
+    elapsed(a.timestamps?.start) && <span className="text-white/40"> · {elapsed(a.timestamps?.start)}</span>;
 
-  if (compact) {
+  // Coding activity never shows file or project names (and never the file-type artwork).
+  if (game) {
+    return {
+      status, offline: false, Fallback: Gamepad2,
+      icon: appIconUrl(game) ?? assetUrl(game),
+      line: <>Playing <span className="text-white font-medium">{game.name}</span>{since(game)}</>,
+    };
+  }
+  if (coding) {
+    return {
+      status, offline: false, Fallback: Code2,
+      icon: appIconUrl(coding),
+      line: <>Coding in <span className="text-white font-medium">VS Code</span>{since(coding)}</>,
+    };
+  }
+  if (spotify) {
+    return {
+      status, offline: false, Fallback: Music2,
+      icon: spotify.album_art_url ?? null,
+      line: (
+        <>
+          Listening to <span className="text-white font-medium">{spotify.song}</span>
+          <span className="text-white/40"> · {spotify.artist.split(';')[0]}</span>
+        </>
+      ),
+    };
+  }
+  return { status, offline: presence.discord_status === 'offline', Fallback: ActivityIcon, icon: null, line: null };
+}
+
+/** App icon with a graceful fallback if the image can't load. */
+function AppIcon({ view, size }: { view: View; size: number }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const { icon, Fallback } = view;
+  const box = { width: size, height: size };
+  if (icon && failed !== icon) {
     return (
-      <div
-        className={`inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] pl-2.5 pr-3.5 py-1.5 text-xs text-white/60 max-w-full ${className}`}
-        aria-live="polite"
-        title={`Current status: ${status.label}`}
-      >
-        <span className="relative flex w-2 h-2 shrink-0">
-          {presence.discord_status !== 'offline' && (
-            <span className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping" style={{ background: status.color }} />
-          )}
-          <span className="relative inline-flex w-2 h-2 rounded-full" style={{ background: status.color }} />
-        </span>
-        {icon && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={icon} alt="" width={16} height={16} className="w-4 h-4 rounded object-cover" />
-        )}
-        <span className="truncate">{line ?? status.label}</span>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={icon}
+        alt=""
+        width={size}
+        height={size}
+        style={box}
+        className="rounded-[28%] object-cover bg-white/[0.06]"
+        onError={() => setFailed(icon)}
+      />
+    );
+  }
+  return (
+    <span style={box} className="flex items-center justify-center rounded-[28%] bg-white/[0.06] text-white/70">
+      <Fallback className="w-1/2 h-1/2" aria-hidden={true} />
+    </span>
+  );
+}
+
+function StatusDot({ view, className = '' }: { view: View; className?: string }) {
+  return (
+    <span className={`absolute flex ${className}`}>
+      {!view.offline && (
+        <span className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping" style={{ background: view.status.color }} />
+      )}
+      <span className="relative inline-flex h-full w-full rounded-full border-2 border-[#101215]" style={{ background: view.status.color }} />
+    </span>
+  );
+}
+
+const idleText = (v: View) => (v.offline ? 'Probably away from the keyboard' : 'Not doing anything fun right now');
+
+/** Card used on the About page. */
+export default function DiscordStatus({ className = '' }: { className?: string }) {
+  const view = usePresenceView();
+
+  if (!view) {
+    return (
+      <div className={`inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs text-white/40 ${className}`}>
+        <span className="w-2 h-2 rounded-full bg-white/20 animate-pulse" />
+        Checking status…
       </div>
     );
   }
@@ -167,27 +209,59 @@ export default function DiscordStatus({ className = '', compact = false }: { cla
       aria-live="polite"
     >
       <span className="relative shrink-0">
-        {icon ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={icon} alt="" width={32} height={32} className="w-8 h-8 rounded-lg object-cover" />
-        ) : (
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.06] text-white/70">
-            <Activity className="w-4 h-4" aria-hidden="true" />
-          </span>
-        )}
-        <span
-          className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#101215]"
-          style={{ background: status.color }}
-        />
+        <AppIcon view={view} size={36} />
+        <StatusDot view={view} className="-bottom-0.5 -right-0.5 w-3 h-3" />
       </span>
       <span className="min-w-0">
         <span className="block text-[11px] uppercase tracking-[0.12em] text-white/40">
-          Current status · <span style={{ color: status.color }}>{status.label}</span>
+          Current status · <span style={{ color: view.status.color }}>{view.status.label}</span>
         </span>
-        <span className="block text-sm text-white/70 truncate max-w-[260px]">
-          {line ?? (presence.discord_status === 'offline' ? 'Probably away from the keyboard' : 'Not playing anything right now')}
-        </span>
+        <span className="block text-sm text-white/70 truncate max-w-[260px]">{view.line ?? idleText(view)}</span>
       </span>
     </div>
+  );
+}
+
+/** Floating bottom-right widget for the home page: app icon only, expands on hover / tap. */
+export function StatusWidget() {
+  const view = usePresenceView();
+  const [open, setOpen] = useState(false);
+  const pointer = useRef<string>('');
+
+  if (!view) return null;
+
+  return (
+    <button
+      type="button"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onPointerDown={(e) => (pointer.current = e.pointerType)}
+      // mouse users get hover; touch users tap to toggle
+      onClick={() => pointer.current !== 'mouse' && setOpen((o) => !o)}
+      aria-expanded={open}
+      aria-label={`Current status: ${view.status.label}`}
+      className="status-widget fixed bottom-5 right-5 z-40 flex items-center rounded-full border border-white/[0.1] bg-[#101215]/80 backdrop-blur-md p-1.5 text-left shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-white/20 cursor-pointer"
+    >
+      <span className="relative shrink-0">
+        <AppIcon view={view} size={36} />
+        <StatusDot view={view} className="-bottom-0.5 -right-0.5 w-3 h-3" />
+      </span>
+      <span
+        className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out ${
+          open ? 'grid-cols-[1fr] opacity-100' : 'grid-cols-[0fr] opacity-0'
+        }`}
+      >
+        <span className="overflow-hidden" aria-live="polite">
+          <span className="block whitespace-nowrap pl-3 pr-3">
+            <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
+              Current status · <span style={{ color: view.status.color }}>{view.status.label}</span>
+            </span>
+            <span className="block text-[13px] text-white/70 truncate max-w-[170px] sm:max-w-[240px]">{view.line ?? idleText(view)}</span>
+          </span>
+        </span>
+      </span>
+    </button>
   );
 }
