@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
+import DiscordStatus from '@/components/ui/DiscordStatus';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -303,6 +304,11 @@ export default function Hero() {
                 </motion.span>
               </p>
             </div>
+          </motion.div>
+
+          {/* Live current status (game / coding / music) */}
+          <motion.div variants={fadeUpScale} className="-mt-6 mb-10 max-w-full">
+            <DiscordStatus compact />
           </motion.div>
 
           {/* Heading + CTA row */}
