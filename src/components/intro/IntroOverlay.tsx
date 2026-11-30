@@ -18,6 +18,12 @@ type Phase = 'loading' | 'greeting' | 'outro' | 'done';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
+// Same glow as before, painted with gradients (cheap) instead of CSS blur filters (expensive to animate).
+const INTRO_GLOW =
+  'radial-gradient(circle at 50% 50%, rgba(15,118,110,0.26) 0%, rgba(15,118,110,0.14) 14%, rgba(15,118,110,0.05) 26%, rgba(15,118,110,0) 38%),' +
+  'radial-gradient(circle at 50% 50%, rgba(13,27,42,0.9) 0%, rgba(13,27,42,0.55) 22%, rgba(13,27,42,0.2) 40%, rgba(13,27,42,0) 58%),' +
+  'radial-gradient(ellipse 24% 45% at 4% 50%, rgba(107,33,168,0.22) 0%, rgba(107,33,168,0.08) 55%, rgba(107,33,168,0) 100%)';
+
 export const INTRO_STORAGE_KEY = 'portfolio-intro-played';
 
 function shouldSkipIntro(): boolean {
@@ -87,10 +93,7 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
   if (phase === 'loading') {
     return (
       <div className="fixed inset-0 z-50" style={{ backgroundColor: '#0a0a0a' }}>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#0d1b2a] blur-[150px] opacity-70 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-[#0f766e] blur-[120px] opacity-30 pointer-events-none" />
-        <div className="absolute left-[-10%] top-1/2 -translate-y-1/2 w-[300px] h-[600px] rounded-full bg-[#6b21a8] blur-[140px] opacity-25 pointer-events-none" />
-        <div className="noise pointer-events-none absolute inset-0" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: INTRO_GLOW }} />
         <div className="vignette pointer-events-none absolute inset-0" />
       </div>
     );
@@ -99,7 +102,7 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-      style={{ backgroundColor: '#0a0a0a' }}
+      style={{ backgroundColor: '#0a0a0a', willChange: 'transform' }}
       initial={{ y: '0%' }}
       animate={{
         y: phase === 'outro' ? '-100%' : '0%',
@@ -112,15 +115,9 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
         if (phase === 'outro') setPhase('done');
       }}
     >
-      {/* Blue/Teal radial glow center */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#0d1b2a] blur-[150px] opacity-70 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-[#0f766e] blur-[120px] opacity-30 pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: INTRO_GLOW }} />
 
-      {/* Purple accent left */}
-      <div className="absolute left-[-10%] top-1/2 -translate-y-1/2 w-[300px] h-[600px] rounded-full bg-[#6b21a8] blur-[140px] opacity-25 pointer-events-none" />
 
-      {/* Noise texture */}
-      <div className="noise pointer-events-none absolute inset-0" />
       <div className="vignette pointer-events-none absolute inset-0" />
 
       <div className="relative z-10">
@@ -128,9 +125,9 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
           {phase === 'greeting' && (
             <motion.span
               key={GREETINGS[greetingIndex]}
-              initial={{ opacity: 0, scale: 0.9, y: 16, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, scale: 0.95, y: -12, filter: 'blur(2px)' }}
+              initial={{ opacity: 0, scale: 0.9, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: -12 }}
               transition={{ duration: 0.45, ease: easing }}
               className="text-5xl md:text-6xl lg:text-7xl font-light text-white/90 tracking-tight select-none"
             >
