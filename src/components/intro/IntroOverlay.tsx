@@ -29,6 +29,7 @@ export const INTRO_STORAGE_KEY = 'portfolio-intro-played';
 function shouldSkipIntro(): boolean {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    if (window.location.pathname === '/card') return true;
     return sessionStorage.getItem(INTRO_STORAGE_KEY) === '1';
   } catch {
     return false;
