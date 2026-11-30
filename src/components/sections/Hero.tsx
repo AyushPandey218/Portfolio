@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
-import { useReplayIntro } from '@/components/providers/IntroProvider';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -179,8 +178,6 @@ function TiltIcon({ href, label, path }: { href: string; label: string; path: st
 }
 
 export default function Hero() {
-  // Hold the hero's entrance until the intro curtain is gone, so both don't animate at once.
-  const { showIntro } = useReplayIntro();
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<'typing' | 'pause' | 'deleting'>('typing');
   const [roleIndex, setRoleIndex] = useState(0);
@@ -236,11 +233,11 @@ export default function Hero() {
       <div className="noise pointer-events-none absolute inset-0" />
       <div className="vignette pointer-events-none absolute inset-0" />
 
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-6 md:px-12 text-center">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-6 md:px-12 pt-24 pb-20 text-center">
         <motion.div
           variants={container}
           initial="hidden"
-          animate={showIntro ? 'hidden' : 'show'}
+          animate="show"
           className="flex flex-col items-center"
         >
           {/* Availability badge */}
@@ -315,7 +312,7 @@ export default function Hero() {
           >
             <h1 className="relative text-[clamp(2.5rem,10vw,7rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white text-center sm:text-left">
               <span className="sr-only">Ayush Pandey, Full Stack Developer</span>
-              <span aria-hidden="true">
+              <span aria-hidden="true" className="whitespace-nowrap">
                 {text}
                 <span className="inline-block w-[3px] h-[1em] bg-white/70 ml-1 align-middle -mt-0.5 animate-pulse" />
               </span>
