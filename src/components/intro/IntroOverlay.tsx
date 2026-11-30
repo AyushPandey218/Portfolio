@@ -18,10 +18,21 @@ type Phase = 'loading' | 'greeting' | 'outro' | 'done';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
+export const INTRO_STORAGE_KEY = 'portfolio-intro-played';
+
+function shouldSkipIntro(): boolean {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return sessionStorage.getItem(INTRO_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export default function IntroOverlay({ onComplete }: { onComplete: () => void }) {
   const [phase, setPhase] = useState<Phase>(() => {
     if (typeof window === 'undefined') return 'loading';
-    return 'greeting';
+    return shouldSkipIntro() ? 'done' : 'greeting';
   });
   const [greetingIndex, setGreetingIndex] = useState(0);
   const hasCompleted = useRef(false);
@@ -29,6 +40,9 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
   useEffect(() => {
     if (phase === 'done' && !hasCompleted.current) {
       hasCompleted.current = true;
+      try {
+        sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+      } catch {}
       onComplete();
     }
   }, [phase, onComplete]);
@@ -37,13 +51,25 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
     if (phase !== 'greeting') return;
 
     if (greetingIndex < GREETINGS.length - 1) {
-      const timer = setTimeout(() => setGreetingIndex((i) => i + 1), 600); // 600ms per greeting (readable sweet spot)
+      const timer = setTimeout(() => setGreetingIndex((i) => i + 1), 450);
       return () => clearTimeout(timer);
     } else {
-      const timer = setTimeout(() => setPhase('outro'), 700); // 700ms pause on last greeting
+      const timer = setTimeout(() => setPhase('outro'), 600);
       return () => clearTimeout(timer);
     }
   }, [phase, greetingIndex]);
+
+  // Let visitors skip the intro with a click or any key.
+  useEffect(() => {
+    if (phase !== 'greeting') return;
+    const skip = () => setPhase('outro');
+    window.addEventListener('keydown', skip);
+    window.addEventListener('pointerdown', skip);
+    return () => {
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('pointerdown', skip);
+    };
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'done') {
@@ -83,10 +109,7 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
         ease: [0.76, 0, 0.24, 1], // premium solid curtain slide up
       }}
       onAnimationComplete={() => {
-        if (phase === 'outro') {
-          setPhase('done');
-          onComplete();
-        }
+        if (phase === 'outro') setPhase('done');
       }}
     >
       {/* Blue/Teal radial glow center */}
@@ -116,6 +139,10 @@ export default function IntroOverlay({ onComplete }: { onComplete: () => void })
           )}
         </AnimatePresence>
       </div>
+
+      <p className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] text-white/30 select-none">
+        Click or press any key to skip
+      </p>
     </motion.div>
   );
 }

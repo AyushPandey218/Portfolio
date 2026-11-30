@@ -19,9 +19,9 @@ const workData: Entry[] = [
   {
     company: 'FlyRank AI',
     role: 'Front-end AI Engineering Intern',
-    period: 'Jun 2026 — Present',
+    period: 'Jun 2026 — Oct 2026',
     description:
-      'Currently interning at FlyRank AI as an AI intern, focusing on Front-end AI Engineering. Working remotely from Bosnia and Herzegovina.',
+      'Interned at FlyRank AI as an AI intern, focusing on Front-end AI Engineering. Worked remotely from Bosnia and Herzegovina.',
     logo: 'A',
     logoImage: '/flyrank_logo.jpeg',
   },
@@ -55,7 +55,7 @@ export default function Experience() {
   return (
     <motion.section
       id="experience"
-      className="relative py-32 md:py-40 overflow-hidden"
+      className="relative py-20 md:py-40 overflow-hidden"
       initial={{ opacity: 0, y: 30, scale: 0.9, filter: 'blur(4px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-100px' }}
@@ -78,8 +78,11 @@ export default function Experience() {
         </motion.h2>
 
         {/* Tab switcher */}
-        <div className="flex bg-white/[0.04] rounded-xl p-[6px] w-full mb-8">
+        <div role="tablist" aria-label="Experience type" className="flex bg-white/[0.04] rounded-xl p-[6px] w-full mb-8">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'work'}
             onClick={() => setActiveTab('work')}
             className={`flex-1 px-6 py-2 text-sm rounded-full font-semibold transition-all duration-300 ${
               activeTab === 'work' ? 'bg-white text-[#0a0a0a]' : 'text-[#a1a1aa] font-medium'
@@ -88,6 +91,9 @@ export default function Experience() {
             Work
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'education'}
             onClick={() => setActiveTab('education')}
             className={`flex-1 px-6 py-2 text-sm rounded-full font-semibold transition-all duration-300 ${
               activeTab === 'education' ? 'bg-white text-[#0a0a0a]' : 'text-[#a1a1aa] font-medium'

@@ -67,7 +67,7 @@ function TechPill({ item, index }: { item: TechItem; index: number }) {
 export default function TechStack() {
   return (
     <motion.section
-      className="relative py-28 md:py-36 overflow-hidden"
+      className="relative py-20 md:py-36 overflow-hidden"
       initial={{ opacity: 0, y: 30, scale: 0.95, filter: 'blur(4px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-100px' }}
