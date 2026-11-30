@@ -13,6 +13,7 @@ import type { LeetCodeData } from '@/lib/leetcode';
 import GitHubStats from '@/components/sections/GitHubStats';
 import type { GitHubData } from '@/lib/github';
 import type { ValorantRank } from '@/lib/valorant';
+import DiscordStatus from '@/components/ui/DiscordStatus';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -90,6 +91,8 @@ export default function AboutContent({
         </motion.p>
 
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4} className="mt-12">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-white/40 mb-4">Right now</p>
+          <DiscordStatus className="mb-8" />
           <p className="text-[10px] tracking-[0.2em] uppercase text-white/40 mb-4">Off the clock</p>
           <ul className="flex flex-wrap justify-center gap-3">
             {funFacts.map((fact) => (
