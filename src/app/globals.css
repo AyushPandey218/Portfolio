@@ -23,10 +23,6 @@
   scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: #0a0a0a;
   color: #ffffff;
@@ -91,6 +87,135 @@ body {
   animation: ambient-float 25s ease-in-out infinite;
 }
 
+/* Floating 3D PC cabinet (links to /uses) — pure CSS 3D */
+@keyframes setup-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pc3d-turn {
+  0%, 100% { transform: rotateX(-14deg) rotateY(-38deg); }
+  50% { transform: rotateX(-14deg) rotateY(-12deg); }
+}
+@keyframes pc3d-fan {
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+.setup-fab { animation: setup-bob 3.2s ease-in-out infinite; }
+.setup-fab:hover { animation-play-state: paused; }
+
+.pc3d-stage {
+  position: relative;
+  width: 56px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 300px;
+}
+.pc3d {
+  --w: 22px; --h: 38px; --d: 32px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  animation: pc3d-turn 7s ease-in-out infinite;
+}
+.setup-fab:hover .pc3d {
+  animation-duration: 2.2s;
+}
+/* glow lives on the floor shadow: CSS filters would flatten the 3D cabinet */
+.setup-fab:hover .pc3d__shadow {
+  width: 44px;
+  margin-left: -22px;
+  height: 10px;
+  background: radial-gradient(closest-side, rgba(159, 232, 112, 0.6), transparent);
+}
+.setup-fab:hover .pc3d__led {
+  box-shadow: 0 0 10px 2px #9fe870;
+}
+.pc3d__face {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #15171c;
+  backface-visibility: visible;
+}
+.pc3d__front, .pc3d__back { width: var(--w); height: var(--h); }
+.pc3d__front {
+  transform: translateZ(calc(var(--d) / 2));
+  background: linear-gradient(180deg, #1d2027, #121418);
+  border-radius: 2px;
+}
+.pc3d__back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.pc3d__side {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(40, 46, 60, 0.85), rgba(12, 14, 18, 0.92));
+}
+.pc3d__left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.pc3d__right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.pc3d__top, .pc3d__bottom {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+}
+.pc3d__top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background: #1c1f26; }
+.pc3d__bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background: #0c0d10; }
+/* front details */
+.pc3d__vent {
+  position: absolute;
+  left: 4px; right: 4px; top: 6px; bottom: 9px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px);
+  border-radius: 1px;
+}
+.pc3d__led {
+  position: absolute;
+  left: 50%; bottom: 3px;
+  width: 3px; height: 3px;
+  margin-left: -1.5px;
+  border-radius: 999px;
+  background: #9fe870;
+  box-shadow: 0 0 6px #9fe870;
+}
+/* RGB fans behind the glass */
+.pc3d__fan {
+  position: absolute;
+  left: 50%;
+  width: 13px; height: 13px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: conic-gradient(from 0deg, #a855f7, #3b82f6, #22d3ee, #9fe870, #f59e0b, #ec4899, #a855f7);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
+  -webkit-mask: radial-gradient(circle, transparent 2px, #000 2.5px, #000 5px, transparent 5.5px);
+  mask: radial-gradient(circle, transparent 2px, #000 2.5px, #000 5px, transparent 5.5px);
+  animation: pc3d-fan 2.4s linear infinite;
+}
+.pc3d__shadow {
+  position: absolute;
+  bottom: 4px; left: 50%;
+  width: 30px; height: 6px;
+  margin-left: -15px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(159, 232, 112, 0.28), transparent);
+  filter: blur(2px);
+  transition: all 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .setup-fab, .pc3d, .pc3d__fan { animation: none !important; }
+  .pc3d { transform: rotateX(-14deg) rotateY(-30deg); }
+}
+
+/* Page transition: soft fade + rise when navigating between pages */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.page-transition {
+  /* "backwards" (not "both"): once finished the animation is removed, so fixed elements (navbar, tooltips) stay pinned */
+  animation: page-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -104,6 +229,9 @@ body {
     animation: none !important;
   }
   .animate-ping {
+    animation: none !important;
+  }
+  .page-transition {
     animation: none !important;
   }
 }

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, createContext, useContext } from 'react';
 import dynamic from 'next/dynamic';
+import { INTRO_STORAGE_KEY } from '@/components/intro/IntroOverlay';
 
 const IntroOverlay = dynamic(
   () => import('@/components/intro/IntroOverlay'),
@@ -34,7 +35,7 @@ export default function IntroProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const replayIntro = useCallback(() => {
-    localStorage.removeItem('portfolio-intro-played');
+    sessionStorage.removeItem(INTRO_STORAGE_KEY);
     setShowIntro(true);
     setReplayKey((k) => k + 1);
   }, []);
