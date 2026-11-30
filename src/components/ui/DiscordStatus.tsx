@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Activity as ActivityIcon, Code2, Gamepad2, Music2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { site } from '@/lib/site';
 
 /* Minimal shapes of the Lanyard presence payload we use */
@@ -152,10 +153,11 @@ function usePresenceView(): View | null {
 }
 
 /** App icon with a graceful fallback if the image can't load. */
-function AppIcon({ view, size }: { view: View; size: number }) {
+function AppIcon({ view, size, round = false }: { view: View; size: number; round?: boolean }) {
   const [failed, setFailed] = useState<string | null>(null);
   const { icon, Fallback } = view;
   const box = { width: size, height: size };
+  const shape = round ? 'rounded-full' : 'rounded-[28%]';
   if (icon && failed !== icon) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -165,13 +167,13 @@ function AppIcon({ view, size }: { view: View; size: number }) {
         width={size}
         height={size}
         style={box}
-        className="rounded-[28%] object-cover bg-white/[0.06]"
+        className={`${shape} object-cover bg-white/[0.06]`}
         onError={() => setFailed(icon)}
       />
     );
   }
   return (
-    <span style={box} className="flex items-center justify-center rounded-[28%] bg-white/[0.06] text-white/70">
+    <span style={box} className={`flex items-center justify-center ${shape} bg-white/[0.06] text-white/70`}>
       <Fallback className="w-1/2 h-1/2" aria-hidden={true} />
     </span>
   );
@@ -222,13 +224,15 @@ export default function DiscordStatus({ className = '' }: { className?: string }
   );
 }
 
-/** Floating bottom-right widget for the home page: app icon only, expands on hover / tap. */
+/** Floating bottom-right widget shown on every page except About: app icon only, expands on hover / tap. */
 export function StatusWidget() {
   const view = usePresenceView();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const pointer = useRef<string>('');
 
-  if (!view) return null;
+  // The About page already has the full status card.
+  if (!view || pathname === '/about') return null;
 
   return (
     <button
@@ -242,11 +246,11 @@ export function StatusWidget() {
       onClick={() => pointer.current !== 'mouse' && setOpen((o) => !o)}
       aria-expanded={open}
       aria-label={`Current status: ${view.status.label}`}
-      className="status-widget fixed bottom-5 right-5 z-40 flex items-center rounded-full border border-white/[0.1] bg-[#101215]/80 backdrop-blur-md p-1.5 text-left shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-white/20 cursor-pointer"
+      className="status-widget fixed bottom-5 right-5 z-40 flex items-center rounded-full border border-white/[0.1] bg-[#101215]/80 backdrop-blur-md p-1 text-left shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-white/20 cursor-pointer"
     >
       <span className="relative shrink-0">
-        <AppIcon view={view} size={36} />
-        <StatusDot view={view} className="-bottom-0.5 -right-0.5 w-3 h-3" />
+        <AppIcon view={view} size={40} round />
+        <StatusDot view={view} className="bottom-0 right-0 w-3 h-3" />
       </span>
       <span
         className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out ${
