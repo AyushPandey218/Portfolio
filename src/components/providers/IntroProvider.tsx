@@ -2,6 +2,7 @@
 
 import { useState, useCallback, createContext, useContext } from 'react';
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import { INTRO_STORAGE_KEY } from '@/components/intro/IntroOverlay';
 
 const IntroOverlay = dynamic(
@@ -27,7 +28,10 @@ export function useReplayIntro() {
 }
 
 export default function IntroProvider({ children }: { children: React.ReactNode }) {
-  const [showIntro, setShowIntro] = useState(true);
+  const pathname = usePathname();
+  // The contact card is opened from a QR code, so it never shows the intro.
+  const skipIntro = pathname === '/card';
+  const [showIntro, setShowIntro] = useState(!skipIntro);
   const [replayKey, setReplayKey] = useState(0);
 
   const handleComplete = useCallback(() => {
@@ -42,7 +46,7 @@ export default function IntroProvider({ children }: { children: React.ReactNode 
 
   return (
     <IntroContext.Provider value={{ replayIntro, showIntro }}>
-      {showIntro && (
+      {showIntro && !skipIntro && (
         <IntroOverlay key={replayKey} onComplete={handleComplete} />
       )}
       {children}
