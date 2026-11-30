@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import './globals.css';
 import LenisProvider from '@/components/providers/LenisProvider';
 import SetupFab from '@/components/ui/SetupFab';
+import { StatusWidget } from '@/components/ui/DiscordStatus';
 import { site } from '@/lib/site';
 
 const geistSans = Geist({
@@ -98,6 +99,7 @@ export default function RootLayout({
         <LenisProvider>
           {children}
           <SetupFab />
+          <StatusWidget />
         </LenisProvider>
       </body>
     </html>
