@@ -17,6 +17,8 @@ export const site = {
   instagram: 'https://instagram.com/ayush_wg218',
   leetcodeUser: 'ayushwg',
   githubUser: 'AyushPandey218',
+  // Discord user ID for the live status (via Lanyard: join their Discord server to keep it working).
+  discordId: '766466658638102539',
   // Support links. Buy Me a Coffee is the main button; Wise is offered as a secondary option.
   // Leave a link empty ('') to hide its buttons.
   buyMeACoffee: 'https://buymeacoffee.com/ayush_wg218' as string,

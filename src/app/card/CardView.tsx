@@ -264,9 +264,6 @@ export default function CardView() {
               <div className="relative mt-5 text-center">
                 <p className="text-sm font-semibold">Scan with your phone camera</p>
                 <p className="text-xs text-white/45 mt-1">Opens my card, where you can save my contact.</p>
-                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-white/50">
-                  ayushpandey.is-a.dev/card
-                </p>
               </div>
             </motion.div>
           </motion.div>
