@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
+import { useReplayIntro } from '@/components/providers/IntroProvider';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -178,6 +179,8 @@ function TiltIcon({ href, label, path }: { href: string; label: string; path: st
 }
 
 export default function Hero() {
+  // Hold the hero's entrance until the intro curtain is gone, so both don't animate at once.
+  const { showIntro } = useReplayIntro();
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<'typing' | 'pause' | 'deleting'>('typing');
   const [roleIndex, setRoleIndex] = useState(0);
@@ -237,7 +240,7 @@ export default function Hero() {
         <motion.div
           variants={container}
           initial="hidden"
-          animate="show"
+          animate={showIntro ? 'hidden' : 'show'}
           className="flex flex-col items-center"
         >
           {/* Availability badge */}
