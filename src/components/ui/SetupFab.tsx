@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 /** Tiny 3D PC cabinet (pure CSS) floating in the corner; opens the /uses page. */
 export default function SetupFab() {
   const pathname = usePathname();
-  if (pathname === '/uses') return null;
+  if (pathname === '/uses' || pathname === '/card') return null;
 
   const fans = (
     <>
