@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import IntroProvider from '@/components/providers/IntroProvider';
 import LenisProvider from '@/components/providers/LenisProvider';
 import ScrollProgress from '@/components/ui/ScrollProgress';
+import SetupFab from '@/components/ui/SetupFab';
+import { site } from '@/lib/site';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -17,7 +20,7 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const baseUrl = 'https://ayushpandey.dev';
+const baseUrl = site.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
     template: '%s | Ayush Pandey',
   },
   description:
-    'Full Stack Developer. Building products that matter. Specializing in Next.js, TypeScript, and distributed systems.',
+    'Full Stack Developer and MCA (AI & ML) student. I build web apps, desktop tools and AI-powered products with Next.js, TypeScript, React and Rust.',
   keywords: [
     'Ayush Pandey',
     'Full Stack Developer',
@@ -71,12 +74,10 @@ const jsonLd = {
     'TypeScript',
     'React',
     'Node.js',
-    'Distributed Systems',
+    'Rust',
   ],
-  sameAs: [
-    'https://github.com/AyushPandey218',
-    'https://linkedin.com/in/ayushpandey0618',
-  ],
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin],
 };
 
 export default function RootLayout({
@@ -99,6 +100,7 @@ export default function RootLayout({
         <LenisProvider>
           <ScrollProgress />
           <IntroProvider>{children}</IntroProvider>
+          <SetupFab />
         </LenisProvider>
       </body>
     </html>
