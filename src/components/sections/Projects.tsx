@@ -2,77 +2,14 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
-import { Globe } from 'lucide-react';
+import { Globe, Download } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { site } from '@/lib/site';
+import { featuredProjects as projects, projects as allProjects, type Project } from '@/lib/projects';
 
 
 const easing = [0.16, 1, 0.3, 1] as const;
-
-interface Project {
-  name: string;
-  year: string;
-  tech: string[];
-  accent: string;
-  link: string;
-  code: string;
-  tip: string;
-}
-
-const projects: Project[] = [
-  {
-    name: 'FlowDeck',
-    year: 'June 2026',
-    tech: ['TypeScript', 'Rust', 'JavaScript', 'Kotlin', 'CSS', 'PowerShell'],
-    accent: '#0ea5e9',
-    link: 'https://github.com/AyushPandey218/FlowDeck/releases/tag/v1.2.0',
-    code: 'https://github.com/AyushPandey218/FlowDeck',
-    tip: 'Control your Windows PC from your Android phone over your local network',
-  },
-  {
-    name: 'CodeQuest',
-    year: 'April 2026',
-    tech: ['React', 'Vite', 'Firebase', 'Tailwind CSS'],
-    accent: '#22c55e',
-    link: 'https://codequest.co.in/',
-    code: 'https://github.com/AyushPandey218/Codequest',
-    tip: 'Gamified coding platform with real-time execution',
-  },
-  {
-    name: 'Swift Speak',
-    year: 'April 2026',
-    tech: ['Rust', 'TypeScript', 'CSS'],
-    accent: '#3b82f6',
-    link: 'https://github.com/AyushPandey218/swift-speak/releases/tag/v0.1.0',
-    code: 'https://github.com/AyushPandey218/swift-speak',
-    tip: 'High-performance local dictation app for Windows powered by Whisper AI',
-  },
-  {
-    name: 'ResuMate',
-    year: 'Dec 2025',
-    tech: ['JavaScript', 'CSS', 'HTML'],
-    accent: '#f59e0b',
-    link: 'https://resumate-murex.vercel.app/',
-    code: 'https://github.com/AyushPandey218/ResuMate',
-    tip: 'A fully client-side, privacy-first resume builder with live preview',
-  },
-  {
-    name: 'Lexis',
-    year: 'Oct 2025',
-    tech: ['JavaScript', 'CSS', 'HTML'],
-    accent: '#f43f5e',
-    link: 'https://lexis-sigma.vercel.app/',
-    code: 'https://github.com/AyushPandey218/LEXIS',
-    tip: 'Lexis is a fun and interactive word-guessing game inspired by Wordle',
-  },
-  {
-    name: 'Verbo',
-    year: 'Jan 2025',
-    tech: ['TypeScript', 'JavaScript', 'CSS', 'HTML'],
-    accent: '#a855f7',
-    link: 'https://verbo-ochre.vercel.app/',
-    code: 'https://github.com/AyushPandey218/Verbo',
-    tip: 'A real-time chat application with instant messaging, user authentication, and live message sync',
-  },
-];
 
 function TechList({ tech, accent }: { tech: string[]; accent: string }) {
   return (
@@ -119,17 +56,6 @@ export default function Projects() {
   const mouseX = useMotionValue(-999);
   const mouseY = useMotionValue(-999);
 
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   useEffect(() => {
     if (!activeProject) return;
     const handleClick = (e: MouseEvent) => {
@@ -138,8 +64,15 @@ export default function Projects() {
         setActiveProject(null);
       }
     };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProject(null);
+    };
     document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('click', handleClick);
+      document.removeEventListener('keydown', handleKey);
+    };
   }, [activeProject]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
@@ -157,7 +90,7 @@ export default function Projects() {
     <>
     <motion.section
       id="projects"
-      className="relative py-32 md:py-40 overflow-hidden scroll-mt-28 md:scroll-mt-36"
+      className="relative py-20 md:py-40 overflow-hidden scroll-mt-28 md:scroll-mt-36"
       initial={{ opacity: 0, y: 30, scale: 0.95, filter: 'blur(4px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-100px' }}
@@ -180,7 +113,7 @@ export default function Projects() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, ease: easing }}
           >
-            My Projects
+            Featured Projects
           </motion.h2>
         </div>
 
@@ -197,14 +130,24 @@ export default function Projects() {
               ref={(el) => { if (el) cardRefs.current.set(project.name, el); else cardRefs.current.delete(project.name); }}
             >
               <div
-                className="block relative cursor-pointer select-none group"
+                role="button"
+                tabIndex={0}
+                aria-expanded={activeProject === project.name}
+                aria-label={`${project.name}: ${project.tip}. Show links`}
+                className="block relative cursor-pointer select-none group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 onMouseEnter={() => setHoveredProject(project)}
                 onMouseLeave={() => setHoveredProject(null)}
                 onClick={() => setActiveProject(activeProject === project.name ? null : project.name)}
+                onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveProject(activeProject === project.name ? null : project.name);
+                  }
+                }}
               >
-                {isMobile ? (
-                  /* Mobile Card Layout */
-                  <div className="relative rounded-xl px-2 py-8">
+                  {/* Mobile Card Layout */}
+                  <div className="relative rounded-xl px-2 py-8 md:hidden">
                     <div className="flex flex-col w-full gap-3" style={activeProject === project.name ? { filter: 'blur(4px)' } : undefined}>
                       <div>
                         <h3
@@ -223,9 +166,9 @@ export default function Projects() {
                       <MobileTechList tech={project.tech} accent={project.accent} />
                     </div>
                   </div>
-                ) : (
-                  /* Desktop Card Layout (Exactly Original) */
-                  <div className="relative rounded-xl -mx-6 px-6 py-12">
+
+                  {/* Desktop Card Layout */}
+                  <div className="relative rounded-xl -mx-6 px-6 py-12 hidden md:block">
                     <div className="flex w-full" style={activeProject === project.name ? { filter: 'blur(4px)' } : undefined}>
                       {/* Left: name + year — slides right on hover */}
                       <motion.div
@@ -277,7 +220,6 @@ export default function Projects() {
                       </motion.div>
                     </div>
                   </div>
-                )}
 
                 {/* Pill dialog popover */}
                 <AnimatePresence>
@@ -290,21 +232,44 @@ export default function Projects() {
                       transition={{ duration: 0.25, ease: easing }}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <button
-                        className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-white bg-white/[0.1] hover:bg-white/[0.18] transition-colors"
-                        onClick={() => window.open(project.code, '_blank', 'noopener,noreferrer')}
+                      <a
+                        href={project.code}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-white/[0.1] hover:bg-white/[0.18] transition-colors"
                       >
                         <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                         GitHub
-                      </button>
+                      </a>
                       <span className="text-white/[0.15] text-[8px]">|</span>
-                      <button
-                        className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-white bg-white/[0.1] hover:bg-white/[0.18] transition-colors"
-                        onClick={() => window.open(project.link, '_blank', 'noopener,noreferrer')}
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-white/[0.1] hover:bg-white/[0.18] transition-colors"
                       >
-                        <Globe className="w-3 h-3" />
-                        Live
-                      </button>
+                        {project.linkType === 'download' ? (
+                          <Download className="w-3 h-3" />
+                        ) : (
+                          <Globe className="w-3 h-3" />
+                        )}
+                        {project.linkType === 'download' ? 'Download' : 'Live'}
+                      </a>
+                      {site.buyMeACoffee && (
+                        <>
+                          <span className="text-white/[0.15] text-[8px]">|</span>
+                          <a
+                            href={site.buyMeACoffee}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-[#163300] bg-[#9FE870] hover:bg-[#b5f08f] transition-colors"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/buymeacoffee.svg" alt="" width={12} height={12} className="w-3 h-3" />
+                            Support
+                          </a>
+                        </>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -312,25 +277,45 @@ export default function Projects() {
             </motion.div>
           ))}
         </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 bg-white/[0.03] text-sm font-medium text-white/80 hover:text-white hover:border-white/40 hover:bg-white/[0.06] transition-all duration-300"
+          >
+            View all {allProjects.length} projects
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
+        </div>
       </div>
     </motion.section>
 
-      {/* Glass tooltip that follows mouse — only on project hover */}
-      {!isMobile && (
-        <motion.div
-          className="fixed z-50 pointer-events-none"
+      {/* Glass tooltip that follows mouse — desktop only */}
+      <div className="hidden md:block" aria-hidden="true">
+      <motion.div
+          className="z-50 pointer-events-none"
           style={{
+            position: 'fixed',
             left: mouseX,
             top: mouseY,
             translate: '14px 10px',
             opacity: hoveredProject && !activeProject ? 1 : 0,
           }}
         >
-          <div className="px-3 py-1.5 rounded-2xl bg-black/40 backdrop-blur-sm border border-white/[0.06] shadow-lg shadow-black/20">
-            <span className="text-[10px] font-medium text-white/50 whitespace-nowrap">click for more info</span>
-          </div>
+          {hoveredProject?.image ? (
+            <div className="w-72 rounded-xl overflow-hidden border border-white/[0.1] bg-black/60 backdrop-blur-sm shadow-2xl shadow-black/50">
+              <div className="relative aspect-[16/10]">
+                <Image src={hoveredProject.image} alt="" fill sizes="288px" className="object-cover" />
+              </div>
+              <p className="px-3 py-1.5 text-[10px] font-medium text-white/50">click for links</p>
+            </div>
+          ) : (
+            <div className="px-3 py-1.5 rounded-2xl bg-black/40 backdrop-blur-sm border border-white/[0.06] shadow-lg shadow-black/20">
+              <span className="text-[10px] font-medium text-white/50 whitespace-nowrap">click for links</span>
+            </div>
+          )}
         </motion.div>
-      )}
+      </div>
     </>
   );
 }

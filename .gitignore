@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local helper to start the dev server on Windows
+start-dev.bat
+push-to-github.bat
