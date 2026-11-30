@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import LenisProvider from '@/components/providers/LenisProvider';
-import ScrollProgress from '@/components/ui/ScrollProgress';
 import SetupFab from '@/components/ui/SetupFab';
 import { site } from '@/lib/site';
 
@@ -97,7 +96,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-black text-white antialiased selection:bg-accent/30 selection:text-white">
         <LenisProvider>
-          <ScrollProgress />
           {children}
           <SetupFab />
         </LenisProvider>
