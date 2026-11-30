@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useReplayIntro } from '@/components/providers/IntroProvider';
 import { site } from '@/lib/site';
 
 const navItems = [
@@ -16,7 +15,6 @@ const navItems = [
 
 export default function NavBar() {
   const pathname = usePathname();
-  const { showIntro } = useReplayIntro();
 
   useEffect(() => {
     if (pathname === '/' && typeof window !== 'undefined') {
@@ -51,7 +49,6 @@ export default function NavBar() {
     return pathname === '/' && item.label === 'Home';
   };
 
-  if (showIntro) return null;
 
   const isHome = pathname === '/';
 
