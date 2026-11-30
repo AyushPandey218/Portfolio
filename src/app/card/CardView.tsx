@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Download, FileText, Globe, Mail, Maximize2, Share2, UserPlus } from 'lucide-react';
+import { Check, Download, FileText, Globe, Mail, Maximize2, Share2, UserPlus, X } from 'lucide-react';
 import { site } from '@/lib/site';
 
 const easing = [0.16, 1, 0.3, 1] as const;
@@ -207,14 +207,14 @@ export default function CardView() {
         <p className="text-center text-[11px] text-white/30 mt-4">ayushpandey.is-a.dev/card</p>
       </motion.div>
 
-      {/* Full-screen QR: white background and maximum size for easy scanning */}
+      {/* Enlarged QR in the same style as the card */}
       <AnimatePresence>
         {qrOpen && (
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="QR code to open my contact card"
-            className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-white text-[#0a0a0a] px-6"
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/70 backdrop-blur-md px-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -222,28 +222,53 @@ export default function CardView() {
             onClick={() => setQrOpen(false)}
           >
             <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3, ease: easing }}
-              className="flex flex-col items-center"
+              className="relative w-full max-w-sm rounded-[28px] border border-white/[0.1] bg-[#121417]/95 p-6 shadow-2xl shadow-black/70"
+              initial={{ scale: 0.92, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 8 }}
+              transition={{ duration: 0.35, ease: easing }}
+              onClick={(e) => e.stopPropagation()}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/card-qr.svg"
-                alt="QR code: ayushpandey.is-a.dev/card"
-                className="w-[min(82vw,62vh)] h-[min(82vw,62vh)]"
-                style={{ imageRendering: 'pixelated' }}
+              <div
+                className="pointer-events-none absolute inset-0 rounded-[28px]"
+                style={{ background: 'radial-gradient(circle at 50% 0%, rgba(15,118,110,0.22) 0%, rgba(15,118,110,0) 55%)' }}
               />
-              <div className="flex items-center gap-3 mt-6">
-                <Image src="/avatar-1.jpg" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
+
+              <button
+                type="button"
+                onClick={() => setQrOpen(false)}
+                aria-label="Close"
+                className="absolute top-4 right-4 z-10 flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-white/70 hover:text-white hover:border-white/30 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="relative flex items-center gap-3 mb-5">
+                <Image src="/avatar-1.jpg" alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover border-2 border-white/15" />
                 <div className="text-left">
                   <p className="text-base font-bold leading-tight">Ayush Pandey</p>
-                  <p className="text-xs text-black/50">ayushpandey.is-a.dev/card</p>
+                  <p className="text-xs text-white/50">Full-stack developer</p>
                 </div>
               </div>
+
+              <div className="relative rounded-2xl bg-white p-4 shadow-[0_0_40px_rgba(159,232,112,0.12)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/card-qr.svg"
+                  alt="QR code: ayushpandey.is-a.dev/card"
+                  className="w-full aspect-square"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </div>
+
+              <div className="relative mt-5 text-center">
+                <p className="text-sm font-semibold">Scan with your phone camera</p>
+                <p className="text-xs text-white/45 mt-1">Opens my card, where you can save my contact.</p>
+                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-white/50">
+                  ayushpandey.is-a.dev/card
+                </p>
+              </div>
             </motion.div>
-            <p className="absolute bottom-8 text-xs text-black/40">Tap anywhere to close</p>
           </motion.div>
         )}
       </AnimatePresence>
