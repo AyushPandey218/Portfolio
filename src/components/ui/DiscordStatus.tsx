@@ -5,7 +5,6 @@ import { Activity as ActivityIcon, Code2, Gamepad2, Music2 } from 'lucide-react'
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/site';
 import LiquidGlass from '@/components/ui/LiquidGlass';
-import { useSpotify } from '@/lib/useSpotify';
 
 /* Minimal shapes of the Lanyard presence payload we use */
 interface Activity {
@@ -259,48 +258,10 @@ export default function DiscordStatus({ className = '' }: { className?: string }
 
 /** Floating bottom-right widget shown on every page except About: app icon only, expands on hover / tap. */
 export function StatusWidget() {
-  const presenceView = usePresenceView();
+  const view = usePresenceView();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [musicMode, setMusicMode] = useState(false);
   const pointer = useRef<string>('');
-  const spotify = useSpotify();
-
-  // Tapping the vinyl on a phone opens this slide-out with the song, then closes it after a few seconds.
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const show = () => {
-      setMusicMode(true);
-      setOpen(true);
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        setOpen(false);
-        setMusicMode(false);
-      }, 4500);
-    };
-    window.addEventListener('status:show-music', show);
-    return () => {
-      window.removeEventListener('status:show-music', show);
-      clearTimeout(timer);
-    };
-  }, []);
-
-  const music = musicMode && spotify.playing ? spotify : null;
-  const view: View | null =
-    music && presenceView
-      ? {
-          ...presenceView,
-          offline: false,
-          icon: music.albumArt,
-          Fallback: Music2,
-          line: (
-            <>
-              <span className="text-white font-medium">{music.song}</span>
-              <span className="text-white/40"> · {music.artist}</span>
-            </>
-          ),
-        }
-      : presenceView;
 
   // The About page already has the full status card.
   if (!view || pathname === '/about') return null;
@@ -311,17 +272,10 @@ export function StatusWidget() {
       onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
       onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(true)}
-      onBlur={() => {
-        setOpen(false);
-        setMusicMode(false);
-      }}
+      onBlur={() => setOpen(false)}
       onPointerDown={(e) => (pointer.current = e.pointerType)}
       // mouse users get hover; touch users tap to toggle
-      onClick={() => {
-        if (pointer.current === 'mouse') return;
-        setMusicMode(false);
-        setOpen((o) => !o);
-      }}
+      onClick={() => pointer.current !== 'mouse' && setOpen((o) => !o)}
       aria-expanded={open}
       aria-label={`Current status: ${view.status.label}`}
       className="status-widget group fixed bottom-5 right-5 z-40 rounded-full text-left cursor-pointer"
@@ -344,13 +298,7 @@ export function StatusWidget() {
         <span className="overflow-hidden" aria-live="polite">
           <span className="block whitespace-nowrap pl-3 pr-3">
             <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
-              {music ? (
-                <span className="text-[#1ed760]">Listening on Spotify</span>
-              ) : (
-                <>
-                  Current status · <span style={{ color: view.status.color }}>{view.status.label}</span>
-                </>
-              )}
+              Current status · <span style={{ color: view.status.color }}>{view.status.label}</span>
             </span>
             <span className="block text-[13px] text-white/70 truncate max-w-[170px] sm:max-w-[240px]">{view.line ?? idleText(view)}</span>
           </span>

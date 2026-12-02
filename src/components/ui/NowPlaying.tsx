@@ -20,17 +20,15 @@ export default function NowPlaying() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const pointer = useRef('');
-  const box = useRef<HTMLDivElement>(null);
+  const [peek, setPeek] = useState(false);
 
-  // Phones: tapping anywhere else closes the song card.
+  // Phones: tapping the vinyl pulls the song out of it for a few seconds.
   useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' && box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
-  }, [open]);
+    if (!peek) return;
+    const t = setTimeout(() => setPeek(false), 4000);
+    return () => clearTimeout(t);
+  }, [peek]);
+
   const bar = useRef<HTMLSpanElement>(null);
   const time = useRef<HTMLSpanElement>(null);
 
@@ -61,8 +59,7 @@ export default function NowPlaying() {
       {show && spotify && (
         <motion.div
           key="now-playing"
-          ref={box}
-          className="fixed bottom-[84px] right-5 z-40 flex flex-col items-end sm:flex-row sm:items-center sm:justify-end"
+          className="fixed bottom-[84px] right-5 z-40 flex items-center justify-end"
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -76,8 +73,7 @@ export default function NowPlaying() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                // phones: pops up above the vinyl; desktop: slides out beside it
-                className="mb-2 sm:mb-0 sm:mr-2"
+                className="mr-2"
                 initial={{ opacity: 0, y: 10, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -86,7 +82,7 @@ export default function NowPlaying() {
                 <LiquidGlass
                   bezel={14}
                   strength={34}
-                  className="flex w-[min(300px,calc(100vw-40px))] sm:w-[260px] items-center gap-3 rounded-2xl border border-white/[0.14] bg-[#0b0d10]/95 sm:bg-[#0b0d10]/60 p-3 sm:p-2.5 sm:pr-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+                  className="flex w-[260px] items-center gap-3 rounded-2xl border border-white/[0.12] bg-[#0b0d10]/60 p-2.5 pr-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
                 >
                   {spotify.albumArt && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -101,8 +97,8 @@ export default function NowPlaying() {
                       </span>
                       Now playing
                     </span>
-                    <span className="mt-0.5 block truncate text-sm sm:text-[13px] font-semibold text-white">{spotify.song}</span>
-                    <span className="block truncate text-xs sm:text-[11px] text-white/55">{spotify.artist}</span>
+                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-white">{spotify.song}</span>
+                    <span className="block truncate text-[11px] text-white/55">{spotify.artist}</span>
                     {start && end && (
                       <span className="mt-1.5 flex items-center gap-2">
                         <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -117,17 +113,41 @@ export default function NowPlaying() {
             )}
           </AnimatePresence>
 
+          {/* phones: the song slides out of the vinyl, then tucks back in */}
+          <span
+            className={`flex items-center rounded-full border transition-[background-color,border-color,box-shadow,padding] duration-300 ${
+              peek
+                ? 'border-white/[0.14] bg-[#0b0d10]/90 backdrop-blur-xl pl-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.55)]'
+                : 'border-transparent'
+            }`}
+          >
+            <span
+              className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out ${
+                peek ? 'grid-cols-[1fr] opacity-100' : 'grid-cols-[0fr] opacity-0'
+              }`}
+            >
+              <span className="overflow-hidden">
+                <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={peek ? 0 : -1} className="block whitespace-nowrap pr-2.5">
+                  <span className="flex items-center gap-1.5 text-[9px] font-semibold uppercase leading-none tracking-[0.14em] text-[#1ed760]">
+                    <span className="np-bars" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    Now playing
+                  </span>
+                  <span className="mt-0.5 block max-w-[190px] truncate text-[13px] leading-tight text-white/60">
+                    <span className="font-semibold text-white">{spotify.song}</span> · {spotify.artist}
+                  </span>
+                </a>
+              </span>
+            </span>
           <button
             type="button"
             aria-label={`Now playing: ${spotify.song} by ${spotify.artist}`}
             aria-expanded={open}
             onPointerDown={(e) => (pointer.current = e.pointerType)}
-            onClick={() =>
-              pointer.current === 'mouse'
-                ? window.open(href, '_blank', 'noopener')
-                : // phones: the status button shows the song in its own slide-out
-                  window.dispatchEvent(new CustomEvent('status:show-music'))
-            }
+            onClick={() => (pointer.current === 'mouse' ? window.open(href, '_blank', 'noopener') : setPeek((p) => !p))}
             className="vinyl relative h-12 w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
           >
             <span className="vinyl__disc absolute inset-0 rounded-full">
@@ -139,6 +159,7 @@ export default function NowPlaying() {
             </span>
             <span className="vinyl__shine pointer-events-none absolute inset-0 rounded-full" />
           </button>
+          </span>
         </motion.div>
       )}
     </AnimatePresence>
