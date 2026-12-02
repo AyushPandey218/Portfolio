@@ -53,7 +53,7 @@ const reply = (body: NowPlaying) =>
 
 export async function GET() {
   if (!id || !secret || !refresh) return reply({ playing: false });
-  if (cache && Date.now() - cache.at < 1_200) return reply(cache.body);
+  if (cache && Date.now() - cache.at < 700) return reply(cache.body);
   if (Date.now() < backoffUntil) return reply(cache?.body ?? { playing: false });
 
   try {

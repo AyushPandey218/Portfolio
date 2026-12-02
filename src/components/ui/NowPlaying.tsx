@@ -13,7 +13,7 @@ const fmt = (ms: number) => {
 };
 
 /**
- * Asks the site's /api/now-playing (which asks Spotify) every 2s while the tab is visible,
+ * Asks the site's /api/now-playing (which asks Spotify) every second while the tab is visible,
  * when it regains focus, and instantly whenever Discord reports a song change (if you're on Discord).
  */
 function useSpotify() {
@@ -26,7 +26,7 @@ function useSpotify() {
     ? `${presence.spotify?.track_id}:${presence.spotify?.timestamps?.start}`
     : 'none';
   useEffect(() => {
-    const t = setTimeout(() => reload.current(), 400);
+    const t = setTimeout(() => reload.current(), 150);
     return () => clearTimeout(t);
   }, [discordSong]);
 
@@ -47,7 +47,7 @@ function useSpotify() {
         .catch(() => {});
     reload.current = load;
     load();
-    const t = setInterval(() => document.visibilityState === 'visible' && load(), 2_000);
+    const t = setInterval(() => document.visibilityState === 'visible' && load(), 1_000);
     window.addEventListener('focus', load);
     return () => {
       alive = false;
