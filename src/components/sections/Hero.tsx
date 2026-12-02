@@ -184,11 +184,12 @@ function TiltIcon({ href, label, path }: { href: string; label: string; path: st
   );
 }
 
-export default function Hero() {
+/** The typing "FULLSTACK / FRONTEND / WEB" word. Lives in its own component so only this
+ *  word redraws on every keystroke, not the whole hero. */
+function TypingText() {
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<'typing' | 'pause' | 'deleting'>('typing');
   const [roleIndex, setRoleIndex] = useState(0);
-  const [hover, setHover] = useState(false);
 
 
   useEffect(() => {
@@ -222,6 +223,17 @@ export default function Hero() {
       return () => clearTimeout(t);
     }
   }, [phase, text, roleIndex]);
+
+  return (
+    <>
+      {text}
+      <span className="inline-block w-[3px] h-[1em] bg-white/70 ml-1 align-middle -mt-0.5 animate-pulse" />
+    </>
+  );
+}
+
+export default function Hero() {
+  const [hover, setHover] = useState(false);
 
   return (
     <section
@@ -322,8 +334,7 @@ export default function Hero() {
             <h1 className="relative text-[clamp(2.5rem,10vw,7rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white text-center sm:text-left">
               <span className="sr-only">Ayush Pandey, Full Stack Developer</span>
               <span aria-hidden="true" className="whitespace-nowrap">
-                {text}
-                <span className="inline-block w-[3px] h-[1em] bg-white/70 ml-1 align-middle -mt-0.5 animate-pulse" />
+                <TypingText />
               </span>
               <br />
               <span className="text-white/70" aria-hidden="true">DEVELOPER</span>
