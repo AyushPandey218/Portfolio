@@ -319,3 +319,37 @@ html.page-leaving .page-transition {
   0% { transform: translateX(-120%) skewX(-20deg); }
   35%, 100% { transform: translateX(220%) skewX(-20deg); }
 }
+
+/* Footer: soft colours drifting slowly behind the glass card */
+.footer-aurora__blob {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.35;
+  will-change: transform;
+}
+.footer-aurora__blob--a {
+  left: -8%;
+  top: -30%;
+  background: #0f766e;
+  animation: aurora-a 18s ease-in-out infinite alternate;
+}
+.footer-aurora__blob--b {
+  right: -10%;
+  top: 10%;
+  background: #4f46e5;
+  opacity: 0.25;
+  animation: aurora-b 22s ease-in-out infinite alternate;
+}
+.footer-aurora__blob--c {
+  left: 35%;
+  bottom: -45%;
+  background: #9fe870;
+  opacity: 0.14;
+  animation: aurora-c 26s ease-in-out infinite alternate;
+}
+@keyframes aurora-a { to { transform: translate(40%, 35%) scale(1.15); } }
+@keyframes aurora-b { to { transform: translate(-45%, 20%) scale(0.9); } }
+@keyframes aurora-c { to { transform: translate(-30%, -40%) scale(1.2); } }

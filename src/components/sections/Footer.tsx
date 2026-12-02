@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import LiquidGlass from '@/components/ui/LiquidGlass';
+import GlassTooltip from '@/components/ui/GlassTooltip';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -42,12 +44,19 @@ export default function Footer() {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 lg:px-24">
         <motion.div
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-7 sm:p-10 md:p-14"
+          className="relative"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: easing }}
         >
+          {/* slow-moving colour behind the glass */}
+          <div aria-hidden="true" className="footer-aurora pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[28px]">
+            <span className="footer-aurora__blob footer-aurora__blob--a" />
+            <span className="footer-aurora__blob footer-aurora__blob--b" />
+            <span className="footer-aurora__blob footer-aurora__blob--c" />
+          </div>
+          <LiquidGlass bezel={26} strength={56} className="rounded-[28px] border border-white/[0.1] bg-[#0b0d10]/35 p-7 sm:p-10 md:p-14 shadow-2xl shadow-black/50">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20">
             {/* Left: Name */}
             <div>
@@ -97,42 +106,50 @@ export default function Footer() {
                 </p>
                 <ul className="space-y-1">
                   <li>
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
-                    >
-                      Email
-                    </a>
+                    <GlassTooltip side="right" label={site.email}>
+                      <a
+                        href={`mailto:${site.email}`}
+                        className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
+                      >
+                        Email
+                      </a>
+                    </GlassTooltip>
                   </li>
                   <li>
-                    <a
-                      href={site.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
-                    >
-                      GitHub
-                    </a>
+                    <GlassTooltip side="right" label={'@' + site.github.split('/').pop()}>
+                      <a
+                        href={site.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
+                      >
+                        GitHub
+                      </a>
+                    </GlassTooltip>
                   </li>
                   <li>
-                    <a
-                      href={site.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
-                    >
-                      LinkedIn
-                    </a>
+                    <GlassTooltip side="right" label={'in/' + site.linkedin.split('/').pop()}>
+                      <a
+                        href={site.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
+                      >
+                        LinkedIn
+                      </a>
+                    </GlassTooltip>
                   </li>
                   <li>
-                    <a
-                      href={site.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
-                    >
-                      Instagram
-                    </a>
+                    <GlassTooltip side="right" label={'@' + site.instagram.split('/').pop()}>
+                      <a
+                        href={site.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block py-1.5 text-sm text-white/60 hover:text-white transition-all duration-300"
+                      >
+                        Instagram
+                      </a>
+                    </GlassTooltip>
                   </li>
                   {site.buyMeACoffee && (
                     <li>
@@ -166,6 +183,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
+          </LiquidGlass>
         </motion.div>
 
         {/* Copyright */}
