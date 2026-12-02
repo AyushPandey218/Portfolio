@@ -8,6 +8,7 @@ import NavBar from '@/components/sections/NavBar';
 import Toaster from '@/components/ui/Toaster';
 import PageTransitions from '@/components/ui/PageTransitions';
 import NowPlaying from '@/components/ui/NowPlaying';
+import ConsoleGreeting from '@/components/ui/ConsoleGreeting';
 import { StatusWidget } from '@/components/ui/DiscordStatus';
 import { site } from '@/lib/site';
 
@@ -108,6 +109,7 @@ export default function RootLayout({
           <NowPlaying />
           <Toaster />
           <PageTransitions />
+          <ConsoleGreeting />
         </LenisProvider>
       </body>
     </html>
