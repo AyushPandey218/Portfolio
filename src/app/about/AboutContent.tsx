@@ -163,7 +163,7 @@ export default function AboutContent({
       {/* Call to action */}
       <section className="relative z-10 w-full max-w-4xl mx-auto px-6 md:px-12 py-20 md:py-28 text-center">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">See what I&apos;ve built.</h2>
-        <p className="text-white/55 mb-10">Projects and experience are on the home page, or say hi on the contact page.</p>
+        <p className="text-white/55 mb-10">Like what you see? Let&apos;s talk.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/projects"
