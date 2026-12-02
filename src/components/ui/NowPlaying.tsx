@@ -6,27 +6,17 @@ import { usePathname } from 'next/navigation';
 import type { NowPlaying as Track } from '@/app/api/now-playing/route';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 
-const fmt = (ms: number) => {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-};
-
-/** Asks the site's /api/now-playing (which asks Spotify) every 4s while the tab is visible, and when it regains focus. */
+/** Asks the site's /api/now-playing (which asks Last.fm) every 4s while the tab is visible, and when it regains focus. */
 function useSpotify() {
   const [track, setTrack] = useState<Track>({ playing: false });
   useEffect(() => {
     let alive = true;
-    let next: ReturnType<typeof setTimeout>;
     const load = () =>
       fetch('/api/now-playing')
         .then((r) => (r.ok ? r.json() : { playing: false }))
         .then((d: Track) => {
-          // keep the client's clock as the reference for the progress bar
           if (!alive) return;
-          setTrack(d.playing ? { ...d, fetchedAt: Date.now() } : d);
-          // check again right after this song should end, so the next one shows up promptly
-          clearTimeout(next);
-          if (d.playing && d.durationMs) next = setTimeout(load, Math.max(2000, d.durationMs - d.progressMs + 1500));
+          setTrack(d);
         })
         .catch(() => {});
     load();
@@ -35,7 +25,6 @@ function useSpotify() {
     return () => {
       alive = false;
       clearInterval(t);
-      clearTimeout(next);
       window.removeEventListener('focus', load);
     };
   }, []);
@@ -43,35 +32,16 @@ function useSpotify() {
 }
 
 /**
- * A spinning vinyl in the corner while you're listening on Spotify.
- * Hover or tap shows the song, artist and progress. Hidden when nothing is playing.
+ * A spinning vinyl in the corner while you're listening (Spotify → Last.fm).
+ * Hover or tap shows the song and artist. Hidden when nothing is playing.
  */
 export default function NowPlaying() {
   const track = useSpotify();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const pointer = useRef('');
-  const bar = useRef<HTMLSpanElement>(null);
-  const time = useRef<HTMLSpanElement>(null);
 
   const spotify = track.playing ? track : null;
-  // when the song started / will end, in this browser's clock
-  const start = spotify ? spotify.fetchedAt - spotify.progressMs : undefined;
-  const end = spotify && spotify.durationMs ? (start as number) + spotify.durationMs : undefined;
-
-  // Progress bar + time, updated every second without re-rendering.
-  useEffect(() => {
-    if (!start || !end) return;
-    const update = () => {
-      const now = Math.min(Date.now(), end);
-      const pct = ((now - start) / (end - start)) * 100;
-      if (bar.current) bar.current.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-      if (time.current) time.current.textContent = `${fmt(now - start)} / ${fmt(end - start)}`;
-    };
-    update();
-    const t = setInterval(update, 1000);
-    return () => clearInterval(t);
-  }, [start, end, open]);
 
   const show = !!spotify && pathname !== '/card';
   const href = spotify?.url ?? 'https://open.spotify.com';
@@ -121,14 +91,9 @@ export default function NowPlaying() {
                     </span>
                     <span className="mt-0.5 block truncate text-[13px] font-semibold text-white">{spotify.song}</span>
                     <span className="block truncate text-[11px] text-white/55">{spotify.artist}</span>
-                    {start && end && (
-                      <span className="mt-1.5 flex items-center gap-2">
-                        <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-                          <span ref={bar} className="absolute inset-y-0 left-0 rounded-full bg-[#1ed760]" />
-                        </span>
-                        <span ref={time} className="text-[9px] tabular-nums text-white/45" />
-                      </span>
-                    )}
+                    <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-white/10">
+                      <span className="np-wave block h-full w-1/3 rounded-full bg-[#1ed760]" />
+                    </span>
                   </span>
                 </LiquidGlass>
               </motion.a>
