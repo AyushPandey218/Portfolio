@@ -61,6 +61,7 @@ export async function renderOgImage({
   glow?: string;
   glow2?: string;
 }) {
+  const logo = await img('src/app/icon.png', 'image/png');
   return new ImageResponse(
     (
       <div
@@ -92,23 +93,8 @@ export async function renderOgImage({
         {/* left: text */}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: visual ? 640 : 1040, padding: '60px 0 56px 72px', position: 'relative' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 46,
-                height: 46,
-                borderRadius: 999,
-                background: '#ffffff',
-                color: '#08090b',
-                fontSize: 19,
-                fontWeight: 800,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              AP
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} width={52} height={52} alt="" />
             <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: 'rgba(255,255,255,0.9)' }}>Ayush Pandey</div>
           </div>
 
