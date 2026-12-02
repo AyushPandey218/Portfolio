@@ -46,13 +46,13 @@ async function accessToken() {
 
 const reply = (body: NowPlaying) =>
   NextResponse.json(body, {
-    // shared by all visitors for a few seconds, so Spotify isn't asked once per visitor
-    headers: { 'Cache-Control': 'public, s-maxage=10, stale-while-revalidate=20' },
+    // shared by all visitors for ~3s, so Spotify isn't asked once per visitor but changes still show fast
+    headers: { 'Cache-Control': 'public, s-maxage=3, stale-while-revalidate=5' },
   });
 
 export async function GET() {
   if (!id || !secret || !refresh) return reply({ playing: false });
-  if (cache && Date.now() - cache.at < 8_000) return reply(cache.body);
+  if (cache && Date.now() - cache.at < 2_500) return reply(cache.body);
 
   try {
     const res = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {

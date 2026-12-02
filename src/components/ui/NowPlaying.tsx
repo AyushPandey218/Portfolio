@@ -11,7 +11,7 @@ const fmt = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** Asks the site's /api/now-playing (which asks Spotify) every 15s and when the tab regains focus. */
+/** Asks the site's /api/now-playing (which asks Spotify) every 4s while the tab is visible, and when it regains focus. */
 function useSpotify() {
   const [track, setTrack] = useState<Track>({ playing: false });
   useEffect(() => {
@@ -30,7 +30,7 @@ function useSpotify() {
         })
         .catch(() => {});
     load();
-    const t = setInterval(() => document.visibilityState === 'visible' && load(), 15_000);
+    const t = setInterval(() => document.visibilityState === 'visible' && load(), 4_000);
     window.addEventListener('focus', load);
     return () => {
       alive = false;
