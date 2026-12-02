@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useSpotify } from '@/lib/useSpotify';
+import { useLanyard } from '@/components/ui/DiscordStatus';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 
 const fmt = (ms: number) => {
@@ -18,6 +19,8 @@ const fmt = (ms: number) => {
 export default function NowPlaying() {
   const track = useSpotify();
   const pathname = usePathname();
+  // The Discord status button isn't shown on About (or before Discord loads); then the vinyl takes its spot.
+  const statusShown = !!useLanyard() && pathname !== '/about';
   const [open, setOpen] = useState(false);
   const pointer = useRef('');
   const [peek, setPeek] = useState(false);
@@ -59,7 +62,7 @@ export default function NowPlaying() {
       {show && spotify && (
         <motion.div
           key="now-playing"
-          className="fixed bottom-[84px] right-5 z-40 flex items-center justify-end"
+          className={`fixed ${statusShown ? 'bottom-[84px]' : 'bottom-5'} right-5 z-40 flex items-center justify-end transition-[bottom] duration-500`}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
