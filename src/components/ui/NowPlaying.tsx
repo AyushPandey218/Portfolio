@@ -3,61 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { useLanyard } from '@/components/ui/DiscordStatus';
-import type { NowPlaying as Track } from '@/app/api/now-playing/route';
+import { useSpotify } from '@/lib/useSpotify';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 
 const fmt = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
-
-/**
- * Asks the site's /api/now-playing (which asks Spotify) every second while the tab is visible,
- * when it regains focus, and instantly whenever Discord reports a song change (if you're on Discord).
- */
-function useSpotify() {
-  const [track, setTrack] = useState<Track>({ playing: false });
-  const reload = useRef<() => void>(() => {});
-
-  // Discord pushes song changes instantly; use that as a nudge to re-check Spotify right away.
-  const presence = useLanyard();
-  const discordSong = presence?.listening_to_spotify
-    ? `${presence.spotify?.track_id}:${presence.spotify?.timestamps?.start}`
-    : 'none';
-  useEffect(() => {
-    const t = setTimeout(() => reload.current(), 150);
-    return () => clearTimeout(t);
-  }, [discordSong]);
-
-  useEffect(() => {
-    let alive = true;
-    let next: ReturnType<typeof setTimeout>;
-    const load = () =>
-      fetch('/api/now-playing')
-        .then((r) => (r.ok ? r.json() : { playing: false }))
-        .then((d: Track) => {
-          // keep the client's clock as the reference for the progress bar
-          if (!alive) return;
-          setTrack(d.playing ? { ...d, fetchedAt: Date.now() } : d);
-          // check again right after this song should end, so the next one shows up promptly
-          clearTimeout(next);
-          if (d.playing && d.durationMs) next = setTimeout(load, Math.max(2000, d.durationMs - d.progressMs + 1500));
-        })
-        .catch(() => {});
-    reload.current = load;
-    load();
-    const t = setInterval(() => document.visibilityState === 'visible' && load(), 1_000);
-    window.addEventListener('focus', load);
-    return () => {
-      alive = false;
-      clearInterval(t);
-      clearTimeout(next);
-      window.removeEventListener('focus', load);
-    };
-  }, []);
-  return track;
-}
 
 /**
  * A spinning vinyl in the corner while you're listening on Spotify.
@@ -110,7 +62,7 @@ export default function NowPlaying() {
         <motion.div
           key="now-playing"
           ref={box}
-          className="fixed bottom-5 right-[76px] sm:bottom-[84px] sm:right-5 z-40 flex items-center justify-end"
+          className="fixed bottom-[84px] right-5 z-40 flex flex-col items-end sm:flex-row sm:items-center sm:justify-end"
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -124,8 +76,8 @@ export default function NowPlaying() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                // phones: a full-width card above the corner buttons; desktop: slides out beside the vinyl
-                className="fixed inset-x-3 bottom-[76px] sm:static sm:inset-auto sm:mr-2"
+                // phones: pops up above the vinyl; desktop: slides out beside it
+                className="mb-2 sm:mb-0 sm:mr-2"
                 initial={{ opacity: 0, y: 10, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -134,11 +86,11 @@ export default function NowPlaying() {
                 <LiquidGlass
                   bezel={14}
                   strength={34}
-                  className="flex w-full sm:w-[260px] items-center gap-3 rounded-2xl border border-white/[0.12] bg-[#0b0d10]/90 sm:bg-[#0b0d10]/60 p-3 sm:p-2.5 sm:pr-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                  className="flex w-[min(300px,calc(100vw-40px))] sm:w-[260px] items-center gap-3 rounded-2xl border border-white/[0.14] bg-[#0b0d10]/95 sm:bg-[#0b0d10]/60 p-3 sm:p-2.5 sm:pr-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
                 >
                   {spotify.albumArt && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={spotify.albumArt} alt="" width={48} height={48} className="relative h-14 w-14 sm:h-12 sm:w-12 shrink-0 rounded-lg object-cover" />
+                    <img src={spotify.albumArt} alt="" width={48} height={48} className="relative h-12 w-12 shrink-0 rounded-lg object-cover" />
                   )}
                   <span className="relative min-w-0 flex-1">
                     <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
@@ -171,7 +123,7 @@ export default function NowPlaying() {
             aria-expanded={open}
             onPointerDown={(e) => (pointer.current = e.pointerType)}
             onClick={() => (pointer.current === 'mouse' ? window.open(href, '_blank', 'noopener') : setOpen((o) => !o))}
-            className="vinyl relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
+            className="vinyl relative h-12 w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
           >
             <span className="vinyl__disc absolute inset-0 rounded-full">
               {spotify.albumArt && (
