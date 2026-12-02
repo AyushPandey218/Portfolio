@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Heatmap from '@/components/ui/Heatmap';
+import CountUp from '@/components/ui/CountUp';
 import type { LeetCodeData } from '@/lib/leetcode';
 
 const easing = [0.16, 1, 0.3, 1] as const;
@@ -42,7 +43,7 @@ function ProgressRing({ solved, total, color, label, delay }: { solved: number; 
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-sm font-bold text-white tabular-nums">{solved}</span>
+          <CountUp value={solved} className="text-sm font-bold text-white" />
         </div>
       </div>
       <span className="text-[9px] font-semibold uppercase tracking-[0.12em]" style={{ color }}>
@@ -93,7 +94,7 @@ export default function LeetCodeStats({ data, eyebrow }: { data: LeetCodeData | 
         <div className="space-y-5">
           <div>
             <p className="text-3xl font-bold tracking-[-0.04em] text-white leading-none">
-              {data.solved.all} <span className="text-xs font-normal tracking-normal text-white/50">problems solved</span>
+              <CountUp value={data.solved.all} /> <span className="text-xs font-normal tracking-normal text-white/50">problems solved</span>
             </p>
           </div>
 
@@ -101,16 +102,16 @@ export default function LeetCodeStats({ data, eyebrow }: { data: LeetCodeData | 
           <div className="flex gap-5 text-xs">
             {data.ranking && (
               <div>
-                <p className="font-semibold text-white">#{data.ranking.toLocaleString('en-US')}</p>
+                <p className="font-semibold text-white"><CountUp value={data.ranking} prefix="#" duration={1.8} /></p>
                 <p className="text-[10px] text-white/40">global rank</p>
               </div>
             )}
             <div>
-              <p className="font-semibold text-white">{data.activeDays}</p>
+              <p className="font-semibold text-white"><CountUp value={data.activeDays} /></p>
               <p className="text-[10px] text-white/40">active days</p>
             </div>
             <div>
-              <p className="font-semibold text-white">{data.streak}</p>
+              <p className="font-semibold text-white"><CountUp value={data.streak} /></p>
               <p className="text-[10px] text-white/40">best streak</p>
             </div>
           </div>

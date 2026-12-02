@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import TiltCard from '@/components/ui/TiltCard';
+import ShimmerImage from '@/components/ui/ShimmerImage';
 import { motion } from 'framer-motion';
 import { Globe, Download } from 'lucide-react';
 import { projects } from '@/lib/projects';
@@ -48,7 +48,7 @@ export default function ProjectsGrid() {
 <TiltCard className="relative">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.03] shadow-2xl shadow-black/60">
                   {project.image ? (
-                    <Image
+                    <ShimmerImage
                       src={project.image}
                       alt={`${project.name} screenshot`}
                       fill

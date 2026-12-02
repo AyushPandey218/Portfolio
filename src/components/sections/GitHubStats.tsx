@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Heatmap from '@/components/ui/Heatmap';
+import CountUp from '@/components/ui/CountUp';
 import type { GitHubData } from '@/lib/github';
 
 const easing = [0.16, 1, 0.3, 1] as const;
@@ -49,13 +50,13 @@ export default function GitHubStats({ data, eyebrow }: { data: GitHubData | null
         <div className="grid lg:grid-cols-[220px_1fr] gap-6 lg:gap-8 items-center">
           <div className="space-y-5">
             <p className="text-3xl font-bold tracking-[-0.04em] text-white leading-none">
-              {data.contributionsLastYear.toLocaleString('en-US')}{' '}
+              <CountUp value={data.contributionsLastYear} />{' '}
               <span className="text-xs font-normal tracking-normal text-white/50">contributions</span>
             </p>
             <div className="flex gap-5 text-xs">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <p className="font-semibold text-white">{s.value.toLocaleString('en-US')}</p>
+                  <p className="font-semibold text-white"><CountUp value={s.value} /></p>
                   <p className="text-[10px] text-white/40">{s.label}</p>
                 </div>
               ))}

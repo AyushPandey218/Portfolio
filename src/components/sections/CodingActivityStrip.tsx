@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import CountUp from '@/components/ui/CountUp';
 import type { GitHubData } from '@/lib/github';
 import type { LeetCodeData } from '@/lib/leetcode';
 
@@ -10,9 +11,9 @@ const easing = [0.16, 1, 0.3, 1] as const;
 interface Tile {
   icon: string;
   name: string;
-  big: string;
+  big: number;
   bigLabel: string;
-  stats: { value: string; label: string; color?: string }[];
+  stats: { value: number; label: string; color?: string }[];
   rgb: string;
 }
 
@@ -22,11 +23,11 @@ export default function CodingActivityStrip({ github, leetcode }: { github: GitH
     tiles.push({
       icon: '/github.svg',
       name: 'GitHub',
-      big: github.contributionsLastYear.toLocaleString('en-US'),
+      big: github.contributionsLastYear,
       bigLabel: 'contributions this year',
       stats: [
-        { value: String(github.repos), label: 'repos' },
-        { value: String(github.stars), label: 'stars' },
+        { value: github.repos, label: 'repos' },
+        { value: github.stars, label: 'stars' },
       ],
       rgb: '74,222,128',
     });
@@ -35,12 +36,12 @@ export default function CodingActivityStrip({ github, leetcode }: { github: GitH
     tiles.push({
       icon: '/leetcode.svg',
       name: 'LeetCode',
-      big: String(leetcode.solved.all),
+      big: leetcode.solved.all,
       bigLabel: 'problems solved',
       stats: [
-        { value: String(leetcode.solved.easy), label: 'easy', color: '#2dd4bf' },
-        { value: String(leetcode.solved.medium), label: 'medium', color: '#fbbf24' },
-        { value: String(leetcode.solved.hard), label: 'hard', color: '#f43f5e' },
+        { value: leetcode.solved.easy, label: 'easy', color: '#2dd4bf' },
+        { value: leetcode.solved.medium, label: 'medium', color: '#fbbf24' },
+        { value: leetcode.solved.hard, label: 'hard', color: '#f43f5e' },
       ],
       rgb: '251,191,36',
     });
@@ -91,13 +92,13 @@ export default function CodingActivityStrip({ github, leetcode }: { github: GitH
               </div>
               <div className="relative flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-3xl font-bold tracking-[-0.04em] text-white leading-none">{t.big}</p>
+                  <p className="text-3xl font-bold tracking-[-0.04em] text-white leading-none"><CountUp value={t.big} /></p>
                   <p className="text-xs text-white/50 mt-1.5">{t.bigLabel}</p>
                 </div>
                 <div className="flex gap-4 text-right">
                   {t.stats.map((s) => (
                     <div key={s.label}>
-                      <p className="text-sm font-semibold" style={{ color: s.color ?? '#fff' }}>{s.value}</p>
+                      <p className="text-sm font-semibold" style={{ color: s.color ?? '#fff' }}><CountUp value={s.value} /></p>
                       <p className="text-[10px] text-white/40">{s.label}</p>
                     </div>
                   ))}
