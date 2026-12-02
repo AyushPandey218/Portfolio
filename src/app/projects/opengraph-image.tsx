@@ -25,7 +25,7 @@ export default async function Image() {
     </div>
   );
   return renderOgImage({
-    eyebrow: `${projects.length} projects`,
+    eyebrow: 'Projects',
     title: ["Things I've", 'built.'],
     subtitle: projects.slice(0, 4).map((p) => p.name).join(' · ') + ' and more',
     glow: '#7c3aed',

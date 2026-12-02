@@ -9,7 +9,7 @@ export default async function Image() {
   return renderOgImage({
     eyebrow: 'Portfolio',
     title: ['Full-stack', 'developer.'],
-    subtitle: 'Next.js · TypeScript · React · Rust · AI',
+    subtitle: 'Next.js · TypeScript · React · Rust',
     visual: (
       <div style={{ display: 'flex', marginBottom: 40 }}>
         <AvatarRing src={avatar} size={290} />

@@ -15,15 +15,12 @@ export default async function Image() {
   return renderOgImage({
     eyebrow: 'About',
     title: ["Hi, I'm Ayush."],
-    subtitle: 'Full-stack developer and MCA (AI & ML) student. Ex-intern at FlyRank AI.',
+    subtitle: 'Full-stack developer and MCA (AI & ML) student.',
     glow: '#0e7490',
     visual: (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginBottom: 40 }}>
         <AvatarRing src={avatar} size={250} />
-        <div style={{ display: 'flex', gap: 12 }}>
-          {chip('MCA · AI & ML')}
-          {chip('Ex-FlyRank AI')}
-        </div>
+        {chip('MCA · AI & ML')}
       </div>
     ),
   });
