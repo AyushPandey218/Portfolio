@@ -82,10 +82,11 @@ export default function AboutContent({
           custom={3}
           className="text-[17px] md:text-xl text-white/65 max-w-3xl mx-auto leading-[1.8] font-light"
         >
-          I write code and break it. Then I fix it and call that a workflow. By day I&apos;m an MCA (AI &amp; ML)
-          student. By night I build things like an app that turns my phone into a PC remote because getting up was
-          too much effort. Most of my projects start the same way: something annoys me and I keep coding until it
-          doesn&apos;t. These days that means a lot of TypeScript and React with some Rust when things need to be fast.
+          I write code and break it. Then I fix it and call that a workflow. By day, I&apos;m an MCA (AI &amp; ML)
+          student. By night, I build things like an app that turns my phone into a PC remote, because getting up was
+          too much effort. Most of my projects start the same way: something annoys me, and I keep coding until it
+          doesn&apos;t. These days, that means a lot of TypeScript and React, with some Rust when things need to be
+          fast.
         </motion.p>
 
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4} className="mt-12">
