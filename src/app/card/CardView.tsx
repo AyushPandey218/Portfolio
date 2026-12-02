@@ -116,7 +116,7 @@ export default function CardView() {
             <p className="text-sm text-white/60 mt-1">Full-stack developer · MCA (AI &amp; ML)</p>
             <p className="text-xs text-white/40 mt-1">🇮🇳 India</p>
             {site.availability.open && (
-              <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#9FE870]/25 bg-[#9FE870]/[0.07] px-3 py-1 text-[11px] font-medium text-[#c9f5ad]">
+              <span className="avail-badge relative overflow-hidden mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#9FE870]/25 bg-[#9FE870]/[0.07] px-3 py-1 text-[11px] font-medium text-[#c9f5ad]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#9FE870]" />
                 {site.availability.text}
               </span>

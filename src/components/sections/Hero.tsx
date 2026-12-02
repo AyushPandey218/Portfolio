@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 import Magnetic from '@/components/ui/Magnetic';
+import ScrambleText from '@/components/ui/ScrambleText';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -250,7 +251,7 @@ export default function Hero() {
             <motion.a
               href="/contact"
               variants={fadeUpScale}
-              className="group mb-8 inline-flex items-center gap-2.5 rounded-full border border-[#9FE870]/25 bg-[#9FE870]/[0.07] pl-3 pr-4 py-1.5 text-xs font-medium text-[#c9f5ad] hover:border-[#9FE870]/50 hover:bg-[#9FE870]/[0.12] transition-colors duration-300"
+              className="avail-badge group relative overflow-hidden mb-8 inline-flex items-center gap-2.5 rounded-full border border-[#9FE870]/25 bg-[#9FE870]/[0.07] pl-3 pr-4 py-1.5 text-xs font-medium text-[#c9f5ad] hover:border-[#9FE870]/50 hover:bg-[#9FE870]/[0.12] transition-colors duration-300"
             >
               <span className="relative flex w-2 h-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-[#9FE870] opacity-70 animate-ping" />
@@ -274,7 +275,9 @@ export default function Hero() {
               className="w-14 h-14 rounded-full border-2 border-white/20"
             />
             <div className="text-left">
-              <p className="text-lg font-bold text-white">Ayush Pandey.</p>
+              <p className="text-lg font-bold text-white">
+                <ScrambleText text="Ayush Pandey." delay={500} className="shine-text" />
+              </p>
               <p className="text-sm text-white/50 flex items-center gap-1.5 mt-0.5">
                 <svg className="w-5 h-4 inline-block" viewBox="0 0 60 40">
                   <rect width="60" height="40" fill="#FF9933" />
