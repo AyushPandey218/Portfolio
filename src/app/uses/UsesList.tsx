@@ -49,7 +49,7 @@ export default function UsesList() {
               return (
                 <motion.li
                   key={item.name}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 hover:border-white/[0.18] hover:bg-white/[0.045] transition-colors duration-300"
+                  className="spot group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 hover:border-white/[0.18] hover:bg-white/[0.045] transition-colors duration-300"
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}

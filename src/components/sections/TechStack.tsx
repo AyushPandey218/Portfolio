@@ -33,7 +33,7 @@ const techItems: TechItem[] = [
 function TechPill({ item, index }: { item: TechItem; index: number }) {
   return (
     <motion.div
-      className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-white/[0.08] cursor-default"
+      className="spot inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-white/[0.08] cursor-default"
       style={{
         backgroundColor: 'rgba(255,255,255,0.06)',
         backdropFilter: 'blur(8px)',

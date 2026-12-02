@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
 import LiquidGlass from '@/components/ui/LiquidGlass';
+import Magnetic from '@/components/ui/Magnetic';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -323,7 +324,9 @@ export default function Hero() {
               <br />
               <span className="text-white/70" aria-hidden="true">DEVELOPER</span>
             </h1>
-            <ContactBtn href="/contact" />
+            <Magnetic strength={0.35} range={60}>
+              <ContactBtn href="/contact" />
+            </Magnetic>
           </motion.div>
 
           {/* Social icons */}
@@ -345,6 +348,7 @@ export default function Hero() {
             variants={fadeUpScale}
             className="mt-6"
           >
+            <Magnetic strength={0.35} range={60}>
             <a
               href={site.resume}
               download={site.resumeFileName}
@@ -371,6 +375,7 @@ export default function Hero() {
               </svg>
               <span className="relative">Download Resume</span>
             </a>
+            </Magnetic>
           </motion.div>
         </motion.div>
       </div>

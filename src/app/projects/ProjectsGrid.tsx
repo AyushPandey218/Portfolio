@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import TiltCard from '@/components/ui/TiltCard';
 import { motion } from 'framer-motion';
 import { Globe, Download } from 'lucide-react';
 import { projects } from '@/lib/projects';
@@ -44,6 +45,7 @@ export default function ProjectsGrid() {
                   className="absolute -inset-6 rounded-[2rem] blur-3xl opacity-25 group-hover:opacity-45 transition-opacity duration-700 pointer-events-none"
                   style={{ background: project.accent }}
                 />
+<TiltCard className="relative">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.03] shadow-2xl shadow-black/60">
                   {project.image ? (
                     <Image
@@ -59,6 +61,7 @@ export default function ProjectsGrid() {
                     </div>
                   )}
                 </div>
+                </TiltCard>
               </a>
 
               {/* Details */}

@@ -5,6 +5,8 @@ import './globals.css';
 import LenisProvider from '@/components/providers/LenisProvider';
 import SetupFab from '@/components/ui/SetupFab';
 import NavBar from '@/components/sections/NavBar';
+import CursorSpotlight from '@/components/ui/CursorSpotlight';
+import Toaster from '@/components/ui/Toaster';
 import { StatusWidget } from '@/components/ui/DiscordStatus';
 import { site } from '@/lib/site';
 
@@ -102,6 +104,8 @@ export default function RootLayout({
           {children}
           <SetupFab />
           <StatusWidget />
+          <CursorSpotlight />
+          <Toaster />
         </LenisProvider>
       </body>
     </html>

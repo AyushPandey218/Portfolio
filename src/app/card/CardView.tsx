@@ -1,5 +1,6 @@
 'use client';
 
+import { toast } from '@/components/ui/Toaster';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -70,6 +71,7 @@ export default function CardView() {
         return;
       }
       await navigator.clipboard.writeText(url);
+      toast('Link copied to clipboard');
       setShared(true);
       setTimeout(() => setShared(false), 1800);
     } catch {

@@ -67,7 +67,7 @@ export default function CodingActivityStrip({ github, leetcode }: { github: GitH
           >
             <Link
               href="/about#coding-activity"
-              className="group relative block overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition-colors duration-300 hover:border-white/[0.16] hover:bg-white/[0.04]"
+              className="spot group relative block overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition-colors duration-300 hover:border-white/[0.16] hover:bg-white/[0.04]"
             >
               <div
                 className="absolute -top-16 -right-16 w-40 h-40 rounded-full blur-[70px] opacity-15 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"

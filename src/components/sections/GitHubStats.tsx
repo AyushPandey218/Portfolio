@@ -40,7 +40,7 @@ export default function GitHubStats({ data, eyebrow }: { data: GitHubData | null
       </motion.div>
 
       <motion.div
-        className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 md:p-5"
+        className="spot rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 md:p-5"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
