@@ -9,8 +9,8 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
  */
 export default function Magnetic({
   children,
-  strength = 0.3, // share of the cursor offset the element follows
-  range = 70, // px around the element where the pull starts
+  strength = 0.15, // share of the cursor offset the element follows
+  range = 45, // px around the element where the pull starts
   className = '',
 }: {
   children: ReactNode;

@@ -255,32 +255,3 @@ body {
     radial-gradient(120% 140% at 15% -20%, rgba(255, 255, 255, 0.12), transparent 50%);
   mix-blend-mode: screen;
 }
-
-/* Cursor spotlight (see components/ui/CursorSpotlight.tsx) */
-.spot {
-  position: relative;
-}
-.spot::after {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(220px circle at var(--sx, -999px) var(--sy, -999px), rgba(255, 255, 255, 0.45), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: var(--so, 0);
-  transition: opacity 0.35s ease;
-}
-.spot::before {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(320px circle at var(--sx, -999px) var(--sy, -999px), rgba(255, 255, 255, 0.05), transparent 65%);
-  opacity: var(--so, 0);
-  transition: opacity 0.35s ease;
-}

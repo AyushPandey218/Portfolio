@@ -97,7 +97,7 @@ export default function AboutContent({
               <li
                 key={fact.title}
                 tabIndex={fact.title === 'Gamer' && valorant ? 0 : undefined}
-                className="spot group flex items-center gap-3 w-full max-w-[260px] sm:w-[200px] rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-left hover:border-white/[0.18] hover:bg-white/[0.05] transition-colors duration-300"
+                className="group flex items-center gap-3 w-full max-w-[260px] sm:w-[200px] rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-left hover:border-white/[0.18] hover:bg-white/[0.05] transition-colors duration-300"
               >
                 {fact.title === 'Gamer' && valorant ? (
                   <span className="relative w-7 h-7 shrink-0" aria-hidden="true">

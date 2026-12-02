@@ -42,7 +42,7 @@ export default function Footer() {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 lg:px-24">
         <motion.div
-          className="spot rounded-2xl border border-white/[0.06] bg-white/[0.02] p-7 sm:p-10 md:p-14"
+          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-7 sm:p-10 md:p-14"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}

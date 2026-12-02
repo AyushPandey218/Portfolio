@@ -105,7 +105,7 @@ export default function Experience() {
 
         {/* Timeline container */}
         <motion.div
-          className="spot rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 md:p-8"
+          className="rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 md:p-8"
           style={{ backdropFilter: 'blur(10px)' }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

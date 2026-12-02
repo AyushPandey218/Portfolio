@@ -324,7 +324,7 @@ export default function Hero() {
               <br />
               <span className="text-white/70" aria-hidden="true">DEVELOPER</span>
             </h1>
-            <Magnetic strength={0.35} range={60}>
+            <Magnetic strength={0.15} range={45}>
               <ContactBtn href="/contact" />
             </Magnetic>
           </motion.div>
@@ -348,7 +348,7 @@ export default function Hero() {
             variants={fadeUpScale}
             className="mt-6"
           >
-            <Magnetic strength={0.35} range={60}>
+            <Magnetic strength={0.15} range={45}>
             <a
               href={site.resume}
               download={site.resumeFileName}
