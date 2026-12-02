@@ -1,6 +1,7 @@
 'use client';
 
 import { toast } from '@/components/ui/Toaster';
+import LiquidGlass from '@/components/ui/LiquidGlass';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -95,7 +96,7 @@ export default function CardView() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: easing }}
       >
-        <div className="rounded-[28px] border border-white/[0.1] bg-white/[0.035] backdrop-blur-xl p-6 shadow-2xl shadow-black/60">
+        <LiquidGlass bezel={22} strength={50} className="rounded-[28px] border border-white/[0.12] bg-white/[0.035] p-6 shadow-2xl shadow-black/60">
           {/* header */}
           <div className="flex flex-col items-center text-center">
             <div className="relative mb-4">
@@ -127,17 +128,19 @@ export default function CardView() {
             <a
               href="/ayush-pandey.vcf"
               download="Ayush Pandey.vcf"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-[#0a0a0a] py-3.5 text-sm font-semibold hover:bg-white/85 transition-colors"
+              className="liquid-glass relative inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-[#0a0a0a] py-3.5 text-sm font-semibold hover:bg-white/85 transition-colors"
             >
-              <UserPlus className="w-4 h-4" />
-              Save contact
+              <span aria-hidden="true" className="liquid-glass__shine" />
+              <UserPlus className="relative w-4 h-4" />
+              <span className="relative">Save contact</span>
             </a>
             <button
               type="button"
               onClick={share}
               aria-label="Share this card"
-              className="inline-flex items-center justify-center w-12 rounded-2xl border border-white/15 bg-white/[0.04] text-white/80 hover:text-white hover:border-white/30 transition-colors"
+              className="relative isolate inline-flex items-center justify-center w-12 rounded-2xl border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
             >
+              <LiquidGlass as="span" bezel={12} strength={30} className="absolute inset-0 -z-10 rounded-2xl bg-white/[0.04]" />
               {shared ? <Check className="w-4 h-4 text-[#9FE870]" /> : <Share2 className="w-4 h-4" />}
             </button>
           </div>
@@ -204,7 +207,7 @@ export default function CardView() {
               <span className="block text-xs text-white/45 mt-1 leading-relaxed">Tap to show it big, so it&apos;s easy to scan.</span>
             </span>
           </button>
-        </div>
+        </LiquidGlass>
 
         <p className="text-center text-[11px] text-white/30 mt-4">ayushpandey.is-a.dev/card</p>
       </motion.div>
@@ -224,13 +227,14 @@ export default function CardView() {
             onClick={() => setQrOpen(false)}
           >
             <motion.div
-              className="relative w-full max-w-sm rounded-[28px] border border-white/[0.1] bg-[#121417]/95 p-6 shadow-2xl shadow-black/70"
+              className="relative isolate w-full max-w-sm rounded-[28px] border border-white/[0.12] p-6 shadow-2xl shadow-black/70"
               initial={{ scale: 0.92, opacity: 0, y: 12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 8 }}
               transition={{ duration: 0.35, ease: easing }}
               onClick={(e) => e.stopPropagation()}
             >
+              <LiquidGlass bezel={22} strength={50} className="absolute inset-0 -z-10 rounded-[28px] bg-[#121417]/80" />
               <div
                 className="pointer-events-none absolute inset-0 rounded-[28px]"
                 style={{ background: 'radial-gradient(circle at 50% 0%, rgba(15,118,110,0.22) 0%, rgba(15,118,110,0) 55%)' }}
