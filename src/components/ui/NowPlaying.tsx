@@ -122,7 +122,12 @@ export default function NowPlaying() {
             aria-label={`Now playing: ${spotify.song} by ${spotify.artist}`}
             aria-expanded={open}
             onPointerDown={(e) => (pointer.current = e.pointerType)}
-            onClick={() => (pointer.current === 'mouse' ? window.open(href, '_blank', 'noopener') : setOpen((o) => !o))}
+            onClick={() =>
+              pointer.current === 'mouse'
+                ? window.open(href, '_blank', 'noopener')
+                : // phones: the status button shows the song in its own slide-out
+                  window.dispatchEvent(new CustomEvent('status:show-music'))
+            }
             className="vinyl relative h-12 w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
           >
             <span className="vinyl__disc absolute inset-0 rounded-full">
