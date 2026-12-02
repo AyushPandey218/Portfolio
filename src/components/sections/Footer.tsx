@@ -66,7 +66,7 @@ export default function Footer() {
                 <br />
                 PANDEY.
               </h3>
-              <DotLogo className="mt-8 h-[88px] w-[200px] sm:h-[104px] sm:w-[236px] cursor-crosshair" />
+              <DotLogo className="mt-6 h-[60px] w-[136px] sm:h-[72px] sm:w-[164px] cursor-crosshair" />
             </div>
 
             {/* Right: Links */}
