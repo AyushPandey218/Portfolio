@@ -20,7 +20,7 @@ export default function LiquidGlass({
   bezel = 18, // px of curved edge that refracts
   strength = 48, // how far the edge bends the background
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   as?: 'div' | 'span';
   bezel?: number;

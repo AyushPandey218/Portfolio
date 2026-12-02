@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { site } from '@/lib/site';
+import LiquidGlass from '@/components/ui/LiquidGlass';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -78,13 +79,16 @@ function ContactBtn({ href }: { href: string }) {
   return (
     <motion.a
       href={href}
-      className="relative shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-white/20 bg-white/[0.03] text-sm font-medium overflow-hidden"
+      className="relative shrink-0 inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-white/20 text-sm font-medium overflow-hidden"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       whileHover={{ scale: 1.04, borderColor: 'rgba(255,255,255,0.4)' }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       style={{ color: hover ? '#ffffff' : 'rgba(255,255,255,0.8)', transition: 'color 0.5s ease' }}
     >
+      {/* Liquid glass body */}
+      <LiquidGlass as="span" bezel={16} strength={40} className="absolute inset-0 rounded-full bg-white/[0.03]" />
+
       {/* Shimmer sweep */}
       <motion.span
         className="absolute inset-0 -skew-x-12"
@@ -344,10 +348,16 @@ export default function Hero() {
             <a
               href={site.resume}
               download={site.resumeFileName}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/20 bg-white/[0.03] text-sm font-medium text-white/80 hover:text-white hover:bg-white/[0.08] hover:border-white/40 transition-all duration-300 shadow-lg hover:shadow-white/[0.02]"
+              className="group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/20 text-sm font-medium text-white/80 hover:text-white hover:border-white/40 transition-all duration-300 shadow-lg hover:shadow-white/[0.02]"
             >
+              <LiquidGlass
+                as="span"
+                bezel={14}
+                strength={36}
+                className="absolute inset-0 rounded-full bg-white/[0.03] transition-colors duration-300 group-hover:bg-white/[0.08]"
+              />
               <svg
-                className="w-4 h-4 shrink-0"
+                className="relative w-4 h-4 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -359,7 +369,7 @@ export default function Hero() {
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>Download Resume</span>
+              <span className="relative">Download Resume</span>
             </a>
           </motion.div>
         </motion.div>
