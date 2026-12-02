@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import NavBar from '@/components/sections/NavBar';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/sections/Footer';
 
@@ -18,7 +17,6 @@ export default function ContactPage() {
         <div className="noise absolute inset-0 opacity-20" />
       </div>
 
-      <NavBar />
       <div className="relative z-10 pt-16 md:pt-8">
         <Contact />
       </div>

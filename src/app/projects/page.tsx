@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import NavBar from '@/components/sections/NavBar';
 import Footer from '@/components/sections/Footer';
 import Support from '@/components/sections/Support';
 import SectionDivider from '@/components/ui/SectionDivider';
@@ -21,7 +20,6 @@ export default function ProjectsPage() {
         <div className="noise absolute inset-0 opacity-20" />
       </div>
 
-      <NavBar />
 
       <section className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 pt-36 md:pt-44 pb-12">
         <p className="text-xs tracking-[0.2em] uppercase text-white/45 mb-4">Things I&apos;ve built</p>

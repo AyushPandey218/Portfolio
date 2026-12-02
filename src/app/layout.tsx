@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import './globals.css';
 import LenisProvider from '@/components/providers/LenisProvider';
 import SetupFab from '@/components/ui/SetupFab';
+import NavBar from '@/components/sections/NavBar';
 import { StatusWidget } from '@/components/ui/DiscordStatus';
 import { site } from '@/lib/site';
 
@@ -97,6 +98,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-black text-white antialiased selection:bg-accent/30 selection:text-white">
         <LenisProvider>
+          <NavBar />
           {children}
           <SetupFab />
           <StatusWidget />

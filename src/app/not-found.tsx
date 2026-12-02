@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NavBar from '@/components/sections/NavBar';
 import BugHunt from '@/components/ui/BugHunt';
 
 export const metadata: Metadata = {
@@ -17,7 +16,6 @@ export default function NotFound() {
         <div className="noise absolute inset-0 opacity-20" />
       </div>
 
-      <NavBar />
 
       <section className="relative z-10 w-full max-w-3xl mx-auto px-6 pt-32 md:pt-40 pb-20 text-center">
         <p className="text-[clamp(5rem,20vw,10rem)] font-bold leading-none tracking-[-0.06em] bg-gradient-to-b from-white to-white/10 bg-clip-text text-transparent select-none">

@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import NavBar from '@/components/sections/NavBar';
 import TechStack from '@/components/sections/TechStack';
 import Footer from '@/components/sections/Footer';
 import SectionDivider from '@/components/ui/SectionDivider';
@@ -47,7 +46,6 @@ export default function AboutContent({
         <div className="noise absolute inset-0 opacity-20" />
       </div>
 
-      <NavBar />
 
       {/* Intro */}
       <section className="relative z-10 w-full max-w-4xl mx-auto px-6 md:px-12 pt-36 md:pt-44 pb-16 text-center">

@@ -1,4 +1,3 @@
-import NavBar from '@/components/sections/NavBar';
 import Hero from '@/components/sections/Hero';
 import Experience from '@/components/sections/Experience';
 import TechStack from '@/components/sections/TechStack';
@@ -21,7 +20,6 @@ export default async function Home() {
 
   return (
     <main id="main-content">
-      <NavBar />
       <Hero />
       <SectionDivider className="-mt-8" />
       <Experience />
