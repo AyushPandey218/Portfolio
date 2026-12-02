@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { NowPlaying as Track } from '@/app/api/now-playing/route';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 
-/** Asks the site's /api/now-playing (which asks Last.fm) every 4s while the tab is visible, and when it regains focus. */
+/** Asks the site's /api/now-playing (which asks ListenBrainz) every 4s while the tab is visible, and when it regains focus. */
 function useSpotify() {
   const [track, setTrack] = useState<Track>({ playing: false });
   useEffect(() => {
@@ -32,7 +32,7 @@ function useSpotify() {
 }
 
 /**
- * A spinning vinyl in the corner while you're listening (Spotify → Last.fm).
+ * A spinning vinyl in the corner while you're listening (Spotify → ListenBrainz).
  * Hover or tap shows the song and artist. Hidden when nothing is playing.
  */
 export default function NowPlaying() {
