@@ -68,6 +68,17 @@ export default function NowPlaying() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const pointer = useRef('');
+  const box = useRef<HTMLDivElement>(null);
+
+  // Phones: tapping anywhere else closes the song card.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' && box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [open]);
   const bar = useRef<HTMLSpanElement>(null);
   const time = useRef<HTMLSpanElement>(null);
 
@@ -98,7 +109,8 @@ export default function NowPlaying() {
       {show && spotify && (
         <motion.div
           key="now-playing"
-          className="fixed bottom-[84px] right-5 z-40 flex items-center justify-end"
+          ref={box}
+          className="fixed bottom-5 right-[76px] sm:bottom-[84px] sm:right-5 z-40 flex items-center justify-end"
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -112,20 +124,21 @@ export default function NowPlaying() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mr-2"
-                initial={{ opacity: 0, x: 16, scale: 0.95 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 12, scale: 0.97 }}
+                // phones: a full-width card above the corner buttons; desktop: slides out beside the vinyl
+                className="fixed inset-x-3 bottom-[76px] sm:static sm:inset-auto sm:mr-2"
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               >
                 <LiquidGlass
                   bezel={14}
                   strength={34}
-                  className="flex w-[260px] items-center gap-3 rounded-2xl border border-white/[0.12] bg-[#0b0d10]/60 p-2.5 pr-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                  className="flex w-full sm:w-[260px] items-center gap-3 rounded-2xl border border-white/[0.12] bg-[#0b0d10]/90 sm:bg-[#0b0d10]/60 p-3 sm:p-2.5 sm:pr-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
                 >
                   {spotify.albumArt && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={spotify.albumArt} alt="" width={48} height={48} className="relative h-12 w-12 shrink-0 rounded-lg object-cover" />
+                    <img src={spotify.albumArt} alt="" width={48} height={48} className="relative h-14 w-14 sm:h-12 sm:w-12 shrink-0 rounded-lg object-cover" />
                   )}
                   <span className="relative min-w-0 flex-1">
                     <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
@@ -136,8 +149,8 @@ export default function NowPlaying() {
                       </span>
                       Now playing
                     </span>
-                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-white">{spotify.song}</span>
-                    <span className="block truncate text-[11px] text-white/55">{spotify.artist}</span>
+                    <span className="mt-0.5 block truncate text-sm sm:text-[13px] font-semibold text-white">{spotify.song}</span>
+                    <span className="block truncate text-xs sm:text-[11px] text-white/55">{spotify.artist}</span>
                     {start && end && (
                       <span className="mt-1.5 flex items-center gap-2">
                         <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -158,7 +171,7 @@ export default function NowPlaying() {
             aria-expanded={open}
             onPointerDown={(e) => (pointer.current = e.pointerType)}
             onClick={() => (pointer.current === 'mouse' ? window.open(href, '_blank', 'noopener') : setOpen((o) => !o))}
-            className="vinyl relative h-12 w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
+            className="vinyl relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
           >
             <span className="vinyl__disc absolute inset-0 rounded-full">
               {spotify.albumArt && (
