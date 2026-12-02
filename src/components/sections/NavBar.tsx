@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/site';
+import LiquidGlass from '@/components/ui/LiquidGlass';
 
 const navItems = [
   { label: 'Home', href: '/#hero' },
@@ -59,7 +60,7 @@ export default function NavBar() {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={isHome ? { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 } : { duration: 0 }}
     >
-      <div className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.1] max-w-[calc(100vw-16px)]">
+      <LiquidGlass className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full bg-[#0b0d10]/35 border border-white/[0.1] max-w-[calc(100vw-16px)]">
         {navItems.map((item) => (
           <Link
             key={item.label}
@@ -87,7 +88,7 @@ export default function NavBar() {
             <span className="hidden sm:inline">Support me</span>
           </a>
         )}
-      </div>
+      </LiquidGlass>
     </motion.nav>
   );
 }
