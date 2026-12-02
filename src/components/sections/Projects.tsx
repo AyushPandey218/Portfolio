@@ -6,6 +6,7 @@ import { Globe, Download } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import LiquidGlass from '@/components/ui/LiquidGlass';
 import { featuredProjects as projects, projects as allProjects, type Project } from '@/lib/projects';
 
 
@@ -303,16 +304,24 @@ export default function Projects() {
           }}
         >
           {hoveredProject?.image ? (
-            <div className="w-72 rounded-xl overflow-hidden border border-white/[0.1] bg-black/60 backdrop-blur-sm shadow-2xl shadow-black/50">
-              <div className="relative aspect-[16/10]">
+            <LiquidGlass
+              bezel={14}
+              strength={40}
+              className="w-72 rounded-2xl overflow-hidden border border-white/[0.12] bg-black/35 p-1.5 shadow-2xl shadow-black/50"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
                 <Image src={hoveredProject.image} alt="" fill sizes="288px" className="object-cover" />
               </div>
-              <p className="px-3 py-1.5 text-[10px] font-medium text-white/50">click for links</p>
-            </div>
+              <p className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-white/60">click for links</p>
+            </LiquidGlass>
           ) : (
-            <div className="px-3 py-1.5 rounded-2xl bg-black/40 backdrop-blur-sm border border-white/[0.06] shadow-lg shadow-black/20">
-              <span className="text-[10px] font-medium text-white/50 whitespace-nowrap">click for links</span>
-            </div>
+            <LiquidGlass
+              bezel={9}
+              strength={26}
+              className="px-3 py-1.5 rounded-2xl bg-black/30 border border-white/[0.1] shadow-lg shadow-black/20"
+            >
+              <span className="text-[10px] font-medium text-white/60 whitespace-nowrap">click for links</span>
+            </LiquidGlass>
           )}
         </motion.div>
       </div>

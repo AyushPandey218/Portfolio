@@ -16,15 +16,17 @@ const isChromiumDesktop = () => /Chrome\/\d+/.test(navigator.userAgent) && !/Mob
 export default function LiquidGlass({
   children,
   className = '',
+  as: Tag = 'div',
   bezel = 18, // px of curved edge that refracts
   strength = 48, // how far the edge bends the background
 }: {
   children: ReactNode;
   className?: string;
+  as?: 'div' | 'span';
   bezel?: number;
   strength?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const id = `lg-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   const supported = useSyncExternalStore(noop, isChromiumDesktop, () => false);
   const [map, setMap] = useState<{ url: string; w: number; h: number } | null>(null);
@@ -69,15 +71,15 @@ export default function LiquidGlass({
           </filter>
         </svg>
       )}
-      <div
-        ref={ref}
+      <Tag
+        ref={ref as React.RefObject<never>}
         className={`relative ${className} ${active ? 'liquid-glass' : 'backdrop-blur-xl'}`}
         style={active ? { backdropFilter: `url(#${id})`, WebkitBackdropFilter: `url(#${id})` } : undefined}
       >
         {/* specular rim + top sheen */}
         <span aria-hidden="true" className="liquid-glass__shine" />
         {children}
-      </div>
+      </Tag>
     </>
   );
 }

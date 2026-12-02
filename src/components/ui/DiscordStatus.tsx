@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Activity as ActivityIcon, Code2, Gamepad2, Music2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/site';
+import LiquidGlass from '@/components/ui/LiquidGlass';
 
 /* Minimal shapes of the Lanyard presence payload we use */
 interface Activity {
@@ -246,8 +247,14 @@ export function StatusWidget() {
       onClick={() => pointer.current !== 'mouse' && setOpen((o) => !o)}
       aria-expanded={open}
       aria-label={`Current status: ${view.status.label}`}
-      className="status-widget fixed bottom-5 right-5 z-40 flex items-center rounded-full border border-white/[0.1] bg-[#101215]/80 backdrop-blur-md p-1 text-left shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-white/20 cursor-pointer"
+      className="status-widget group fixed bottom-5 right-5 z-40 rounded-full text-left cursor-pointer"
     >
+      <LiquidGlass
+        as="span"
+        bezel={12}
+        strength={36}
+        className="flex items-center rounded-full border border-white/[0.1] bg-[#101215]/55 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors group-hover:border-white/20"
+      >
       <span className="relative shrink-0">
         <AppIcon view={view} size={40} round />
         <StatusDot view={view} className="bottom-0 right-0 w-3 h-3" />
@@ -266,6 +273,7 @@ export function StatusWidget() {
           </span>
         </span>
       </span>
+      </LiquidGlass>
     </button>
   );
 }

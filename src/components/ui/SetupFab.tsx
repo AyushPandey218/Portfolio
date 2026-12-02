@@ -1,5 +1,7 @@
 'use client';
 
+import LiquidGlass from '@/components/ui/LiquidGlass';
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -31,9 +33,14 @@ export default function SetupFab() {
         </span>
         <span className="pc3d__shadow" />
       </span>
-      <span className="pointer-events-none ml-1 rounded-full border border-white/[0.1] bg-[#0f1115]/90 backdrop-blur-md px-3 py-1.5 text-xs font-medium text-white/80 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 whitespace-nowrap">
+      <LiquidGlass
+        as="span"
+        bezel={9}
+        strength={28}
+        className="pointer-events-none ml-1 rounded-full border border-white/[0.1] bg-[#0f1115]/55 px-3 py-1.5 text-xs font-medium text-white/85 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 whitespace-nowrap"
+      >
         My setup
-      </span>
+      </LiquidGlass>
     </Link>
   );
 }
