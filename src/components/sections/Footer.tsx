@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { site } from '@/lib/site';
 import LiquidGlass from '@/components/ui/LiquidGlass';
 import GlassTooltip from '@/components/ui/GlassTooltip';
+import DotLogo from '@/components/ui/DotLogo';
 
 const easing = [0.16, 1, 0.3, 1] as const;
 
@@ -65,6 +66,7 @@ export default function Footer() {
                 <br />
                 PANDEY.
               </h3>
+              <DotLogo className="mt-8 h-[88px] w-[200px] sm:h-[104px] sm:w-[236px] cursor-crosshair" />
             </div>
 
             {/* Right: Links */}

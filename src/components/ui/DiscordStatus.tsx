@@ -16,11 +16,19 @@ interface Activity {
   timestamps?: { start?: number };
   assets?: { large_image?: string };
 }
-interface Presence {
+export interface Spotify {
+  song: string;
+  artist: string;
+  album?: string;
+  album_art_url?: string;
+  track_id?: string;
+  timestamps?: { start?: number; end?: number };
+}
+export interface Presence {
   discord_status: 'online' | 'idle' | 'dnd' | 'offline';
   activities: Activity[];
   listening_to_spotify: boolean;
-  spotify?: { song: string; artist: string; album_art_url?: string } | null;
+  spotify?: Spotify | null;
 }
 
 const STATUS = {
@@ -54,40 +62,63 @@ function elapsed(start?: number) {
   return `for ${h} hr${h > 1 ? 's' : ''}${mins % 60 ? ` ${mins % 60} min` : ''}`;
 }
 
-/** Live Discord presence via Lanyard's WebSocket (updates instantly, no refresh). */
-function useLanyard(id: string) {
-  const [presence, setPresence] = useState<Presence | null>(null);
+/**
+ * Live Discord presence via Lanyard's WebSocket (updates instantly, no refresh).
+ * One shared connection for the whole page, however many components use it.
+ */
+const lanyard = {
+  presence: null as Presence | null,
+  listeners: new Set<(p: Presence) => void>(),
+  stop: null as null | (() => void),
+};
+
+function connectLanyard(id: string) {
+  let ws: WebSocket | null = null;
+  let heartbeat: ReturnType<typeof setInterval> | null = null;
+  let retry: ReturnType<typeof setTimeout> | null = null;
+  let closed = false;
+
+  const connect = () => {
+    ws = new WebSocket('wss://api.lanyard.rest/socket');
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      if (msg.op === 1) {
+        heartbeat = setInterval(() => ws?.readyState === 1 && ws.send(JSON.stringify({ op: 3 })), msg.d.heartbeat_interval);
+        ws?.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
+      } else if (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE') {
+        lanyard.presence = msg.d as Presence;
+        lanyard.listeners.forEach((fn) => fn(lanyard.presence!));
+      }
+    };
+    ws.onclose = () => {
+      if (heartbeat) clearInterval(heartbeat);
+      if (!closed) retry = setTimeout(connect, 5000);
+    };
+  };
+  connect();
+
+  return () => {
+    closed = true;
+    if (heartbeat) clearInterval(heartbeat);
+    if (retry) clearTimeout(retry);
+    ws?.close();
+  };
+}
+
+export function useLanyard(id: string = site.discordId) {
+  const [presence, setPresence] = useState<Presence | null>(lanyard.presence);
 
   useEffect(() => {
     if (!id) return;
-    let ws: WebSocket | null = null;
-    let heartbeat: ReturnType<typeof setInterval> | null = null;
-    let retry: ReturnType<typeof setTimeout> | null = null;
-    let closed = false;
-
-    const connect = () => {
-      ws = new WebSocket('wss://api.lanyard.rest/socket');
-      ws.onmessage = (e) => {
-        const msg = JSON.parse(e.data);
-        if (msg.op === 1) {
-          heartbeat = setInterval(() => ws?.readyState === 1 && ws.send(JSON.stringify({ op: 3 })), msg.d.heartbeat_interval);
-          ws?.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
-        } else if (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE') {
-          setPresence(msg.d as Presence);
-        }
-      };
-      ws.onclose = () => {
-        if (heartbeat) clearInterval(heartbeat);
-        if (!closed) retry = setTimeout(connect, 5000);
-      };
-    };
-    connect();
-
+    lanyard.listeners.add(setPresence);
+    if (!lanyard.stop) lanyard.stop = connectLanyard(id);
+    else if (lanyard.presence) queueMicrotask(() => setPresence(lanyard.presence));
     return () => {
-      closed = true;
-      if (heartbeat) clearInterval(heartbeat);
-      if (retry) clearTimeout(retry);
-      ws?.close();
+      lanyard.listeners.delete(setPresence);
+      if (lanyard.listeners.size === 0) {
+        lanyard.stop?.();
+        lanyard.stop = null;
+      }
     };
   }, [id]);
 

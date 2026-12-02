@@ -353,3 +353,42 @@ html.page-leaving .page-transition {
 @keyframes aurora-a { to { transform: translate(40%, 35%) scale(1.15); } }
 @keyframes aurora-b { to { transform: translate(-45%, 20%) scale(0.9); } }
 @keyframes aurora-c { to { transform: translate(-30%, -40%) scale(1.2); } }
+
+/* Now playing vinyl (components/ui/NowPlaying.tsx) */
+.vinyl__disc {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #111 0 1.5px, #1b1b1b 1.5px 3px),
+    #111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: vinyl-spin 3.2s linear infinite;
+}
+.vinyl__shine {
+  background: conic-gradient(from 210deg, transparent 0deg, rgba(255, 255, 255, 0.16) 30deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.1) 210deg, transparent 250deg);
+}
+.vinyl:hover .vinyl__disc {
+  animation-duration: 1.6s;
+}
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+.np-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+}
+.np-bars i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #1ed760;
+  transform-origin: bottom;
+  animation: np-bar 0.9s ease-in-out infinite;
+}
+.np-bars i:nth-child(2) { animation-delay: -0.3s; }
+.np-bars i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes np-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}

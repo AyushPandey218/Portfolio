@@ -7,6 +7,7 @@ import SetupFab from '@/components/ui/SetupFab';
 import NavBar from '@/components/sections/NavBar';
 import Toaster from '@/components/ui/Toaster';
 import PageTransitions from '@/components/ui/PageTransitions';
+import NowPlaying from '@/components/ui/NowPlaying';
 import { StatusWidget } from '@/components/ui/DiscordStatus';
 import { site } from '@/lib/site';
 
@@ -104,6 +105,7 @@ export default function RootLayout({
           {children}
           <SetupFab />
           <StatusWidget />
+          <NowPlaying />
           <Toaster />
           <PageTransitions />
         </LenisProvider>

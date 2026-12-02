@@ -14,8 +14,13 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       anchors: { offset: -96 },
       autoRaf: true,
     });
+    // let popups (e.g. the project quick look) pause smooth scrolling
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
-    return () => lenis.destroy();
+    return () => {
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
+      lenis.destroy();
+    };
   }, []);
 
   return <>{children}</>;
