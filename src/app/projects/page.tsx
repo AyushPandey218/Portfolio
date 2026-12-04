@@ -7,7 +7,7 @@ import ProjectsGrid from './ProjectsGrid';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Projects by Ayush Pandey: Wanderlap, FlowDeck, CodeQuest, Swift Speak, ResuMate, Lexis and Verbo. Android and desktop apps, web platforms and games built with Rust, React and TypeScript.',
+    'Projects by Ayush Pandey: Wanderlap, ScreenWeave, FlowDeck, CodeQuest, Swift Speak, ResuMate, Lexis and Verbo. Android and desktop apps, web platforms and games built with Rust, React, TypeScript and Python.',
   alternates: { canonical: '/projects' },
 };
 
