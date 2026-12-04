@@ -21,6 +21,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Wanderlap',
+    year: 'Dec 2026',
+    kind: 'Android app',
+    tip: 'Turns any indoor exercise bike into a 365-day ride around the world',
+    description:
+      'An Android app that turns any indoor exercise bike into a 365-day journey. Every day you ride one new, real road somewhere in the world, with live 3D navigation driven by your bike\'s real speed. Rides sync to a Google Sheet in your own Drive, and the app updates itself from GitHub releases.',
+    highlights: [
+      'Live Bluetooth FTMS data: speed, cadence and power',
+      'Tesla-style 3D navigation, drawn natively with MapLibre',
+      '416 real routes in 46 countries, with offline route maps',
+      'Google Sheets sync, passport stamps and in-app updates',
+    ],
+    tech: ['React', 'Capacitor', 'Java', 'MapLibre', 'Bluetooth LE', 'Google Sheets'],
+    accent: '#5ab0ff',
+    link: 'https://github.com/AyushPandey218/Wanderlap/releases/latest',
+    linkType: 'download',
+    code: 'https://github.com/AyushPandey218/Wanderlap',
+    featured: true,
+    image: '/projects/wanderlap.webp',
+  },
+  {
     name: 'FlowDeck',
     year: 'June 2026',
     kind: 'Desktop + Android app',
