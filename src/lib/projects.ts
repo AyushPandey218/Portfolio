@@ -42,6 +42,26 @@ export const projects: Project[] = [
     image: '/projects/wanderlap.webp',
   },
   {
+    name: 'ScreenWeave',
+    year: 'Sep 2026',
+    kind: 'Web app',
+    tip: 'Turns a screenshot of any interface into an editable website you can export as code',
+    description:
+      'A web app that turns a PNG or JPEG screenshot into an editable website. OCR and computer vision detect the text, buttons, inputs, cards and images; you refine the layers in a visual editor, then export a static HTML/CSS site or a React project. It runs on CPU with no paid AI API.',
+    highlights: [
+      'Detects text, controls, containers and images with RapidOCR and OpenCV',
+      'Visual editor with drag, resize, alignment and an original-vs-draft comparison slider',
+      'Exports HTML/CSS, React + TypeScript or React + Tailwind projects',
+      'Pulls editable text out of images using OCR and inpainting',
+    ],
+    tech: ['React', 'TypeScript', 'FastAPI', 'Python', 'OpenCV', 'RapidOCR'],
+    accent: '#d8ec9b',
+    link: 'https://screen-weave.vercel.app',
+    linkType: 'live',
+    code: 'https://github.com/AyushPandey218/ScreenWeave',
+    image: '/projects/screenweave.webp',
+  },
+  {
     name: 'FlowDeck',
     year: 'June 2026',
     kind: 'Desktop + Android app',
